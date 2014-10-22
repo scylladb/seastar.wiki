@@ -93,10 +93,9 @@ all_tests = [
     'memcached/test_ascii_parser',
     'sstring_test',
 ]
+```
 
 The list contains paths relative to `build/release/tests` and `build/debug/tests`.
-
-```
 
 Futures and promises
 --------------------
