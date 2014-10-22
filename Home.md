@@ -150,6 +150,28 @@ The *make_ready_future()* function returns a future that is already
 available --- corresponding to the loop termination condition, where
 no further I/O needs to take place.
 
+Another way to compose an asynchronous action to form a loop is to use `do_until()`:
+
+```
+do_until([] { return _done; }, [] {
+   return get().then([] (int value) {
+        return put(value + 1);
+   });
+});
+```
+
+Infinite loop can be achieved with:
+```
+#include <core/async-action.hh>
+
+keep_doing([] {
+    return get().then([] (int value) {
+        return put(value + 1);
+    });
+});
+```
+
+
 Under the hood
 --------------
 
