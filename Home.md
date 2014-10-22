@@ -152,7 +152,9 @@ no further I/O needs to take place.
 
 Another way to compose an asynchronous action to form a loop is to use `do_until()`:
 
-```
+```c++
+#include <core/async-action.hh>
+
 do_until([] { return _done; }, [] {
    return get().then([] (int value) {
         return put(value + 1);
@@ -161,7 +163,7 @@ do_until([] { return _done; }, [] {
 ```
 
 Infinite loop can be achieved with:
-```
+```c++
 #include <core/async-action.hh>
 
 keep_doing([] {
