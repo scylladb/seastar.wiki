@@ -83,7 +83,7 @@ user	0m0.651s
 sys	0m0.260s
 ```
 
-### Adding tests
+**Adding tests**
 
 Tests are currently white-listed inside `test.py`. To add a new test, append it the this list:
 
