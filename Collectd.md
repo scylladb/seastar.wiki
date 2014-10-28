@@ -35,20 +35,22 @@ See [related projects](http://collectd.org/related.shtml) for a list of visualiz
 
 # Adding counters
 Metric data is recorded through primitive counters which are registered under an ID comprised of:
+
 <table>
 <tr>
-
 <td>&lt;plugin&gt;</td>
 <td>
 The component or subsystem collect for. For example "cpu", or "interface" (network)
 </td>
 </tr>
+<tr>
 <td>&lt;plugin-instance&gt;</td>
 <td>
 (Optional)
 The individual instance of a plugin being collected. For example, for the cpu case, this would simply be 0, 1, 2... etc. For network interfaces this would be the the interface name (eth0).
 </td>
 </tr>
+<tr>
 <td>&lt;type&gt;</td>
 <td>
 The [data type](http://collectd.org/documentation/manpages/types.db.5.shtml) being collected. New data types can be defined (and you do not really need to use a defined type at all, but the RRD plugin for example will not work with types not pre-defined. Either select one of the built-in types from `/usr/share/collectd/types.db`, or create a new database (but this requires all clients to use this db and enable it in config, so using existing types is highly recommended). 
@@ -58,14 +60,42 @@ For cpu, the `cpu` type is highly appropriate. It defines that the counter consi
 For a network interface, several types exist, for example `if_packets` which is defined as _two_ values, RX and TX. Both _derivate_, which basically means that when looking at the value we are interested in the difference of the value _now_ compared to _before_, i.e. the derivate.
 </td>
 </tr>
-
+<tr>
 <td>&lt;type-instance&gt;</td>
 <td>
 (Optional)
 For the cpu example: `idle`, `user`, `kernel` etc. 
 </td>
 </tr>
-
 </table>
 
+For a usage example, you can check out reactor.cc:
 
+    uint64_t tasks_processed = 0;
+    scollectd::registration regs[] = {
+            // queue_length     value:GAUGE:0:U
+            // Absolute value of num tasks in queue.
+            scollectd::add_polled_metric(scollectd::type_instance_id("reactor"
+                    , scollectd::per_cpu_plugin_instance
+                    , "queue_length", "tasks-pending")
+                    , scollectd::make_typed(scollectd::data_type::GAUGE
+                            , std::bind(&decltype(_pending_tasks)::size, &_pending_tasks))
+            ),
+            // total_operations value:DERIVE:0:U
+            scollectd::add_polled_metric(scollectd::type_instance_id("reactor"
+                    , scollectd::per_cpu_plugin_instance
+                    , "total_operations", "tasks-processed")
+                    , scollectd::make_typed(scollectd::data_type::DERIVE, tasks_processed)
+            ),
+            // queue_length     value:GAUGE:0:U
+            // Absolute value of num timers in queue.
+            scollectd::add_polled_metric(scollectd::type_instance_id("reactor"
+                    , scollectd::per_cpu_plugin_instance
+                    , "queue_length", "timers-pending")
+                    , scollectd::make_typed(scollectd::data_type::GAUGE
+                            , std::bind(&decltype(_timers)::size, &_timers))
+            ),
+    };
+
+
+`scollectd::registration` is an anchor type which will ensure the counter is removed once the anchor goes out of scope. In the reactor loop case, the counters only exist in the `run()` function. In most other cases they and the anchors would be type members. 
