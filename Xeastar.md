@@ -12,14 +12,10 @@ My OSv tree has an extra patch, to disable netfront. At [my github tree](https:/
 My module.py looks like:
 
 from osv.modules import api
-default = api.run(cmdline="/httpd --no-handle-interrupt --network-stack native --host-ipv4-addr 192.168.122.79 --smp 1")
+default = api.run(cmdline="--noxennet /httpd --no-handle-interrupt --network-stack native --host-ipv4-addr 192.168.122.79 --smp 1")
 
 ### To run OSv:
 sudo ./scripts/run.py -nvV -c 1
-
-Do add --noxennet somewhere of your preference.
-
-
 
 ## Known issues
 
