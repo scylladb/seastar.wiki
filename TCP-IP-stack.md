@@ -1,4 +1,6 @@
-## Missing Functionality
+This page documents Seastar's TCP/IP stack.
+
+## Limitations
 
 ### ARP
 
