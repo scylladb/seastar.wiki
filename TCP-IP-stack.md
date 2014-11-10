@@ -10,3 +10,4 @@ This page documents Seastar's TCP/IP stack.
 ### TCP
 
 * TCP retransmission timer (various limitations) [RFC 6298](http://tools.ietf.org/html/rfc6298)
+* No congestion control [RFC 5681](http://tools.ietf.org/html/rfc5681)
