@@ -71,6 +71,7 @@ For the cpu example: `idle`, `user`, `kernel` etc.
 
 For a usage example, you can check out reactor.cc:
 
+```c++
     uint64_t tasks_processed = 0;
     scollectd::registration regs[] = {
             // queue_length     value:GAUGE:0:U
@@ -96,6 +97,6 @@ For a usage example, you can check out reactor.cc:
                             , std::bind(&decltype(_timers)::size, &_timers))
             ),
     };
-
+```
 
 `scollectd::registration` is an anchor type which will ensure the counter is removed once the anchor goes out of scope. In the reactor loop case, the counters only exist in the `run()` function. In most other cases they and the anchors would be type members. 
