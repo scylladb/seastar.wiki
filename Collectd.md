@@ -5,7 +5,7 @@
 On fedora (and probably other redhat derivatives):
 `sudo yum install collectd`
 
-## Config
+## Config (collectd server)
 Vanilla installation will neither listen nor record any data. Again, on fedora-ish installs, edit a file
 `/etc/collectd.d/<myconfig>.conf`. A minimal setup (according to manual) to get data collected and stored would be:
 
@@ -14,7 +14,7 @@ Vanilla installation will neither listen nor record any data. Again, on fedora-i
     LoadPlugin rrdtool
     
     <Plugin "network">
-        Listen "<ip-address>" "<port>"
+        Listen "0.0.0.0" "25826"
     </Plugin>
     <Plugin "rrdtool">
         DataDir "/var/lib/collectd/rrd"
@@ -22,13 +22,23 @@ Vanilla installation will neither listen nor record any data. Again, on fedora-i
         WritesPerSecond 50
     </Plugin>
 
-The network plugin section tells the daemon to listen for data packets on `<ip-address>:<port>`, which can be either a uni- or multicast address. Note that multiple "Listen" entries can be added to gather data from more than one ip/interface. 
+The network plugin section tells the daemon to listen for data packets on unicast port 25826 (you can also set it to listen on the default multicast address, but that is not yet supported by the seastar IP stack). Note that multiple "Listen" entries can be added to gather data from more than one ip/interface. 
 
 The RRD tool section will enable data being written in this format, organized by host, plugin, plugin-instance, type and type-instance. From this it can be later plotted and analyzed. 
 
-_(Note: the rrd files will be incrementally written to, using caching, flushing and whatnot, thus "realtime" graphing via this will have quite some delay, which can (probably) be tuned by the abobe cache and writing parameters. At the price of performance (?))_
+_(Note: the rrd files will be incrementally written to, using caching, flushing and whatnot, thus "realtime" graphing via this will have quite some delay, which can (probably) be tuned by the above cache and writing parameters. At the price of performance (?))_
 
 Taken from [Collectd networking](http://collectd.org/wiki/index.php/Networking_introduction) and [Collectd rrd plugin](http://collectd.org/documentation/manpages/collectd.conf.5.shtml#plugin_rrdtool)
+
+## Config (seastar -- collectd client)
+
+The command line options
+
+    --collectd 1 --collectd-address my.ip.ad.dr:25826 --collectd-hostname a-unique-id
+
+will send data to the collectd server previously configured, assuming that my.ip.ad.dr is reachable from the seastar IP stack.  With dpdk, this is limited to any machine on the same subnet (which excludes the host seastar is running on).  With virtio, the seastar host is also reachable, as the IP address of the bridge seastar is using.
+
+Note these options can be stored in ```~/.config/seastar/seastar.conf```.
 
 ## Generate graphs
 See [related projects](http://collectd.org/related.shtml) for a list of visualizers. Collectd also comes with a (sample) visualizer package, using perl + webserver to graph collected data. On (again) fedora-ish it can be installed by `sudo yum install collectd-web`. After it and a whole apache server has been installed and started, you can navigate counter sets and get graphs by going to `http://<your-host>/collectd/`. 
