@@ -28,6 +28,8 @@ The RRD tool section will enable data being written in this format, organized by
 
 _(Note: the rrd files will be incrementally written to, using caching, flushing and whatnot, thus "realtime" graphing via this will have quite some delay, which can (probably) be tuned by the above cache and writing parameters. At the price of performance (?))_
 
+Remember to permit 25826/udp through the server firewall (if any).
+
 Taken from [Collectd networking](http://collectd.org/wiki/index.php/Networking_introduction) and [Collectd rrd plugin](http://collectd.org/documentation/manpages/collectd.conf.5.shtml#plugin_rrdtool)
 
 ## Config (seastar -- collectd client)
