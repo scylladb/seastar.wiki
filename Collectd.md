@@ -32,6 +32,9 @@ Remember to permit 25826/udp through the server firewall (if any).
 
 Taken from [Collectd networking](http://collectd.org/wiki/index.php/Networking_introduction) and [Collectd rrd plugin](http://collectd.org/documentation/manpages/collectd.conf.5.shtml#plugin_rrdtool)
 
+## Starting
+`sudo systemctl start collectd`
+
 ## Config (seastar -- collectd client)
 
 The command line options
@@ -43,7 +46,7 @@ will send data to the collectd server previously configured, assuming that my.ip
 Note these options can be stored in ```~/.config/seastar/seastar.conf```.
 
 ## Generate graphs
-See [related projects](http://collectd.org/related.shtml) for a list of visualizers. Collectd also comes with a (sample) visualizer package, using perl + webserver to graph collected data. On (again) fedora-ish it can be installed by `sudo yum install collectd-web`. After it and a whole apache server has been installed and started, you can navigate counter sets and get graphs by going to `http://<your-host>/collectd/`. 
+See [related projects](http://collectd.org/related.shtml) for a list of visualizers. Collectd also comes with a (sample) visualizer package, using perl + webserver to graph collected data. On (again) fedora-ish it can be installed by `sudo yum install collectd-web` and sart with `sudo systemctl start httpd`. Now you can navigate counter sets and get graphs by going to `http://<your-host>/collectd/`. To allow remote access to this url edit /etc/httpd/conf.d/collectd.conf and replace all `Require local` with `Require all granted` before starting the httpd server.
 
 # Adding counters
 Metric data is recorded through primitive counters which are registered under an ID comprised of:
