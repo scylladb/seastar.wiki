@@ -2,8 +2,19 @@
 [Collectd](http://collectd.org/) is a deamon / set of plug-ins to collect and aggregate counter metrics from various sources for either (semi-)realtime or later viewing and analysis. 
 
 ## Installing
-On fedora (and probably other redhat derivatives):
-`sudo yum install collectd`
+1. On fedora (and probably other redhat derivatives): `sudo yum install collectd`
+1. In the office we have a preinstalled collectd+graphite you can use
+   1. system.cloudius:18080
+   1. run seastar with `--collectd=1 --collectd-address=10.0.0.4:25826 --collectd-hostname=<your_host_name>`
+1. Install locally on your descktop using docker
+   1. `docker pull lopter/collectd-graphite`
+   1. `docker run --net=host lopter/collectd-graphite`
+   1. web localhost:8080
+   1. run seastar with `--collectd=1 --collectd-address=127.0.0.1:25826`
+
+
+
+
 
 ## Config (collectd server)
 Vanilla installation will neither listen nor record any data. Again, on fedora-ish installs, edit a file
