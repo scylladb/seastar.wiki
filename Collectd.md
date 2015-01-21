@@ -7,8 +7,8 @@
    1. system.cloudius:18080
    1. run seastar with `--collectd=1 --collectd-address=10.0.0.4:25826 --collectd-hostname=<your_host_name>`
 1. Install locally on your descktop using docker
-   1. `docker pull lopter/collectd-graphite`
-   1. `docker run --net=host lopter/collectd-graphite`
+   1. `sudo docker pull lopter/collectd-graphite`
+   1. `sudo docker run --net=host lopter/collectd-graphite`
    1. web localhost:8080
    1. run seastar with `--collectd=1 --collectd-address=127.0.0.1:25826`
 
