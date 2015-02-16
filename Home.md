@@ -29,6 +29,7 @@ Seastar utilizes the following concepts to achieve extreme performance:
    task scheduler and the share-nothing architecture.  The stack provides zero-copy in
    both directions: you can process data directly from the TCP stack's buffers, and send
    the contents of your own data structures as part of a message without incurring a copy.
+   [[Read mode...|Networking]]
  * **DMA-based storage APIs**: as with the networking stack, seastar provides zero-copy
    storage APIs, allowing you to DMA your data to and from your storage devices.
 
