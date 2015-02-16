@@ -40,5 +40,5 @@ See [[Building Seastar]] and [[Running unit tests]].
 Writing seastar code
 --------------------
 
-See the [[Tutorial]].
+See the [[Tutorial]] or look at the [[Sample applications]].
 
