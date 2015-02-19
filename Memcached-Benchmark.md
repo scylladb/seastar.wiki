@@ -14,6 +14,18 @@ CPU	| Seastar Memcached with DPDK | Stock Memcached  (multi process) | Stock mem
 16     | 3,460,167  |	1,887,060  |    603,479
 18     | 4,049,397  |	2,167,573  |    902,192
 20     | 4,426,457  |	2,281,064  |    1,128,469
+
+As you can see, SeaStar's Memcache server is 4X faster than the stock
+threaded memcache. The later suffers from various locking issues, especially
+the mutex_trylock busy wait look. In order to squeeze more performance out
+of stock memcache we executed it as multiple single processes that share nothing.
+It's not a fair comparison since this way memory isn't shared and it puts some
+responsibility and complexity on the client. Even with this approach SeaStar
+outperforms stock memcache by 2X. 
+
+It worth to note that SeaStar was designed for much more complex scenarios than
+memcache and should excel even more when high level of parallelism is needed. 
+
 ### Test bed:
 * **Server 1**: Memcache server
 * **Server 2**: Memcache Client - [memaslap](http://docs.libmemcached.org/bin/memaslap.html)
