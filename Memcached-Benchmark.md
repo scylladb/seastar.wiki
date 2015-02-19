@@ -20,7 +20,11 @@ CPU	| Seastar Memcached with DPDK | Stock Memcached  (multi process)
 
 ### Software
 
-#### Server 1 (memcache server) Setup:
+#### Server 1 (Stock Memcached) Setup:
+* Memcached version 1.4.17
+* One, single threaded, Memcached process per CPU
+
+#### Server 1 (Seastar Memcached with DPDK) Setup:
 1. Fetch dpdk from upstream (support for i40e is not sufficient in 1.8.0)
 2. update config/common_linuxapp
 3. update CONFIG_RTE_MBUF_REFCNT to 'n'
