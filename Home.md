@@ -43,3 +43,7 @@ Writing seastar code
 
 See the [[Tutorial]] or look at the [[Sample applications]].
 
+
+### Benchmark
+* [[HTTPD benchmark]]
+* [[Memcached Benchmark]]
