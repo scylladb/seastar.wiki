@@ -17,14 +17,14 @@ Let us know if you find anything is missing.
   * hugepages define 2048,2048 pages
   * compile seastar
 
-6. sudo build/release/apps/httpd/httpd --network-stack native --dpdk-pmd --dhcp 0 --host-ipv4-addr $seastar_ip --netmask-ipv4-addr 255.255.255.0 --collectd 0 --smp <cpu>
+6. sudo build/release/apps/httpd/httpd --network-stack native --dpdk-pmd --dhcp 0 --host-ipv4-addr $seastar_ip --netmask-ipv4-addr 255.255.255.0 --collectd 0 --smp $cpu
 
 #### Server 2 (http_client) Setup
 
 1. Steps 1-5 listed in Server 1
 
-2. ```tcpu=$(($cpu+2))```
-3. ```sudo build/release/apps/seawreck/seawreck --server $seastar_ip:10000 --host-ipv4-addr $tester_ip --dhcp 0 --netmask-ipv4-addr 255.255.255.0 --network-stack native --dpdk-pmd  --collectd 0  --duration 60 --smp <tcpu> --conn <tcpu>*64```
+2. tcpu=$(($cpu+2))
+3. sudo build/release/apps/seawreck/seawreck --server $seastar_ip:10000 --host-ipv4-addr $tester_ip --dhcp 0 --netmask-ipv4-addr 255.255.255.0 --network-stack native --dpdk-pmd  --collectd 0  --duration 60 --smp $tcpu --conn $tcpu*64
 
 ### Hardware
 2 servers connected B2B with 40Gb 
