@@ -30,6 +30,18 @@ outperforms stock memcache by 2X.
 It worth to note that SeaStar was designed for much more complex scenarios than
 memcache and should excel even more when high level of parallelism is needed. 
 
+### Collectd/Graphite statistics
+
+![](https://github.com/dorlaor/seastar/blob/images/wikiImages/increasing%20memaslap%20load.png)
+
+The stats were retrieved using graphite and the internal collectd client when run with 4 cores.
+The top right graph shows the packet coalescing rate - as the load increases (the top left graph
+shows the idle time shrinks to zero), each packet processing round handles 30 packets.
+
+The bottom right graph shows #tasks executed per core. The number is 1,250,000/sec. Remember it's
+the amount of SeaStar tasks, not memcache. The bottom left graph shows the number of network packets
+each core handles (in this setup, between 200k/s-250k/s).
+
 ### Test bed:
 * **Server 1**: Memcache server
 * **Server 2**: Memcache Client - [memaslap](http://docs.libmemcached.org/bin/memaslap.html)
