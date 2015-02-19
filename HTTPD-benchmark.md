@@ -6,24 +6,25 @@ Let us know if you find anything is missing.
 * **Server 2**: Client
 
 ### Software
-* HTTPD 
-#### Server 1 Setup:
-1 Fetch dpdk from upstream (support for i40e is not sufficient in 1.8.0)
-2 update config/common_linuxapp
-3 update CONFIG_RTE_MBUF_REFCNT to 'n'
-4 update CONFIG_RTE_MAX_MEMSEG=4096
-5 follow instructions from Seastar readme on [DPDK installation for 1.8.0](https://github.com/cloudius-systems/seastar#building-with-a-dpdk-network-backend)
+
+#### Server 1 (HTTPD) Setup:
+
+1. Fetch dpdk from upstream (support for i40e is not sufficient in 1.8.0)
+2. update config/common_linuxapp
+3. update CONFIG_RTE_MBUF_REFCNT to 'n'
+4. update CONFIG_RTE_MAX_MEMSEG=4096
+5. follow instructions from Seastar readme on [DPDK installation for 1.8.0](https://github.com/cloudius-systems/seastar#building-with-a-dpdk-network-backend)
   * hugepages define 2048,2048 pages
   * compile seastar
 
-sudo build/release/apps/httpd/httpd --network-stack native --dpdk-pmd --dhcp 0 --host-ipv4-addr $seastar_ip --netmask-ipv4-addr 255.255.255.0 --collectd 0 --smp <cpu>
+6. sudo build/release/apps/httpd/httpd --network-stack native --dpdk-pmd --dhcp 0 --host-ipv4-addr $seastar_ip --netmask-ipv4-addr 255.255.255.0 --collectd 0 --smp <cpu>
 
-#### Server 2 Setup
-(http_client)
-* do steps 1-5 listed above
+#### Server 2 (http_client) Setup
 
-* tcpu=$(($cpu+2))
-* sudo build/release/apps/seawreck/seawreck --server $seastar_ip:10000 --host-ipv4-addr $tester_ip --dhcp 0 --netmask-ipv4-addr 255.255.255.0 --network-stack native --dpdk-pmd  --collectd 0  --duration 60 --smp <tcpu> --conn <tcpu>*64
+1. Steps 1-5 listed in Server 1
+
+2. tcpu=$(($cpu+2))
+3. sudo build/release/apps/seawreck/seawreck --server $seastar_ip:10000 --host-ipv4-addr $tester_ip --dhcp 0 --netmask-ipv4-addr 255.255.255.0 --network-stack native --dpdk-pmd  --collectd 0  --duration 60 --smp <tcpu> --conn <tcpu>*64
 
 ### Hardware
 2 servers connected B2B with 40Gb 
