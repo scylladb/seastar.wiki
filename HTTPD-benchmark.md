@@ -51,3 +51,83 @@ Fedora Server 21, update with the latest updates
 $ uname –a 
 $ Linux dpdk1 3.17.8-300.fc21.x86_64 #1 SMP Thu Jan 8 23:32:49 UTC 2015 x86_64 x86_64 x86_64 GNU/Linux
 ```
+
+* Memory info
+```
+$ cat /proc/meminfo 
+MemTotal:       65863740 kB
+MemFree:        38001084 kB
+MemAvailable:   51301220 kB
+Buffers:          222920 kB
+Cached:         12604700 kB
+SwapCached:            0 kB
+Active:          6293256 kB
+Inactive:        6843112 kB
+Active(anon):     325288 kB
+Inactive(anon):    41040 kB
+Active(file):    5967968 kB
+Inactive(file):  6802072 kB
+Unevictable:          32 kB
+Mlocked:              32 kB
+SwapTotal:      32964604 kB
+SwapFree:       32964604 kB
+Dirty:               296 kB
+Writeback:             0 kB
+AnonPages:        334008 kB
+Mapped:           161276 kB
+Shmem:             33068 kB
+Slab:            1079412 kB
+SReclaimable:     867968 kB
+SUnreclaim:       211444 kB
+KernelStack:       13824 kB
+PageTables:         8444 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    59605016 kB
+Committed_AS:    2319944 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:      461432 kB
+VmallocChunk:   34325711636 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+HugePages_Total:    6144
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+DirectMap4k:      851300 kB
+DirectMap2M:    26314752 kB
+DirectMap1G:    41943040 kB
+```
+
+* CPU info
+```
+processor    : 0
+vendor_id    : GenuineIntel
+cpu family    : 6
+model        : 63
+model name    : Genuine Intel(R) CPU @ 2.30GHz
+stepping    : 2
+microcode    : 0x2a
+cpu MHz        : 1199.953
+cache size    : 35840 KB
+physical id    : 0
+siblings    : 28
+core id        : 0
+cpu cores    : 14
+apicid        : 0
+initial apicid    : 0
+fpu        : yes
+fpu_exception    : yes
+cpuid level    : 15
+wp        : yes
+flags        : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf eagerfpu pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm ida arat epb pln pts dtherm tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid xsaveopt
+bugs        :
+bogomips    : 4588.93
+clflush size    : 64
+cache_alignment    : 64
+address sizes    : 46 bits physical, 48 bits virtual
+power management:
+``` 
+Same spec for CPU 1-55
