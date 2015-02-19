@@ -5,6 +5,23 @@ Let us know if you find anything is missing.
 * **Server 1**: HTTPD
 * **Server 2**: Client
 
+### Latest Results (Feb 19)
+
+cpu #|	request/sec
+-----|--------------
+2	| 637430
+4	| 1303761
+6	| 1907912
+8	| 2493690
+12	| 3495012
+16	| 4385829
+20	| 5359786
+24	| 6291073
+28	| 6826827
+32	| 6869199
+
+
+
 ### Software
 
 #### Server 1 (HTTPD) Setup:
