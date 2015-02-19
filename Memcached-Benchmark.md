@@ -2,6 +2,10 @@ The following describe the details of the Memcached benchmark making it reproduc
 
 ### Latest Results (Feb 19)
 
+![](https://github.com/dorlaor/seastar/blob/images/wikiImages/memcache_perf.png)
+
+Raw data:
+
 CPU	| Seastar Memcached with DPDK | Stock Memcached  (multi process) | Stock memcached (multi threaded)
 --------|-----------------------------|---------------------|---------------------
 2      | 553,175 |	350,844  |    321,287
