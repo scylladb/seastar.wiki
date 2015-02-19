@@ -2,18 +2,18 @@ The following describe the details of the Memcached benchmark making it reproduc
 
 ### Latest Results (Feb 19)
 
-CPU	| Seastar Memcached with DPDK | Stock Memcached  (multi process)
---------|-----------------------------|---------------------
-2      | 553175.5 |	350844
-4      | 1021918  |	615270
-6      | 1703790  |	857428
-8      | 2149162  |	1102417
-10     | 2629885  |	1335069
-12     | 2870919  |	1528598
-14     | 3217044  |	1726642
-16     | 3460167  |	1887060
-18     | 4049397  |	2167573
-20     | 4426457  |	2281064
+CPU	| Seastar Memcached with DPDK | Stock Memcached  (multi process) | Stock memcached (multi threaded)
+--------|-----------------------------|---------------------|---------------------
+2      | 553,175 |	350,844  |    321,287
+4      | 1,021,918  |	615,270  |    573,149
+6      | 1,703,790  |	857,428  |    709,502
+8      | 2,149,162  |	1,102,417  |    741,356
+10     | 2,629,885  |	1,335,069  |    608,014
+12     | 2,870,919  |	1,528,598  |    608,968
+14     | 3,217,044  |	1,726,642  |    440,658
+16     | 3,460,167  |	1,887,060  |    603,479
+18     | 4,049,397  |	2,167,573  |    902,192
+20     | 4,426,457  |	2,281,064  |    1,128,469
 ### Test bed:
 * **Server 1**: Memcache server
 * **Server 2**: Memcache Client - [memaslap](http://docs.libmemcached.org/bin/memaslap.html)
