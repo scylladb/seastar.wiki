@@ -2,7 +2,7 @@ The following describe the details of the Memcached benchmark making it reproduc
 
 ### Test bed:
 * **Server 1**: Memcache server
-* **Server 2**: Memcache Client - [memqslap](http://docs.libmemcached.org/bin/memqslap.html)
+* **Server 2**: Memcache Client - [memaslap](http://docs.libmemcached.org/bin/memaslap.html)
 
 ### Software
 
@@ -19,7 +19,7 @@ The following describe the details of the Memcached benchmark making it reproduc
 
 #### Server 2 (memaslap) Setup
 
-Disable irqbalance
+* Disable irqbalance
 * Fix the irq smp_affinity of the 40Gb card to invoke each interrupt on a single cpu
 ```
 for $cpu < 6 
