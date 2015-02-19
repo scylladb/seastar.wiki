@@ -1,5 +1,19 @@
 The following describe the details of the Memcached benchmark making it reproducible. Let us know if you find anything is missing.
 
+### Latest Results (Feb 19)
+
+CPU	| Seastar Memcached with DPDK | Stock Memcached  (multi process)
+--------|-----------------------------|---------------------
+2      | 553175.5 |	350844
+4      | 1021918  |	615270
+6      | 1703790  |	857428
+8      | 2149162  |	1102417
+10     | 2629885  |	1335069
+12     | 2870919  |	1528598
+14     | 3217044  |	1726642
+16     | 3460167  |	1887060
+18     | 4049397  |	2167573
+20     | 4426457  |	2281064
 ### Test bed:
 * **Server 1**: Memcache server
 * **Server 2**: Memcache Client - [memaslap](http://docs.libmemcached.org/bin/memaslap.html)
