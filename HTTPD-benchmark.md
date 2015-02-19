@@ -7,6 +7,8 @@ Let us know if you find anything is missing.
 
 ### Latest Results (Feb 19)
 
+![](https://github.com/dorlaor/seastar/blob/images/wikiImages/http-perf.png)
+
 cpu #|	request/sec
 -----|--------------
 2	| 637430
