@@ -17,7 +17,7 @@ Seastar utilizes the following concepts to achieve extreme performance:
  * **Share-nothing SMP architecture**: each cores run independently of other cores
    in an SMP system.  Memory, data structures, and CPU time are not shared; instead,
    inter-core communication uses explicit message passing.  A seastar core is often
-   termed a *shard*. [[Read mode...|SMP]]
+   termed a *shard*. [[Read more...|SMP]]
  * **Future based APIs**: futures allow you to submit an I/O operation and to chain
    tasks to be executed on completion of the I/O operation.  It is easy to run multiple
    I/O operations in parallel - for example, in response to a request coming from a
@@ -29,7 +29,7 @@ Seastar utilizes the following concepts to achieve extreme performance:
    task scheduler and the share-nothing architecture.  The stack provides zero-copy in
    both directions: you can process data directly from the TCP stack's buffers, and send
    the contents of your own data structures as part of a message without incurring a copy.
-   [[Read mode...|Networking]]
+   [[Read more...|Networking]]
  * **DMA-based storage APIs**: as with the networking stack, seastar provides zero-copy
    storage APIs, allowing you to DMA your data to and from your storage devices.
 
