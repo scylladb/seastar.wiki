@@ -33,9 +33,9 @@ Complete info on HW (some of this is not intersting the disks / nvme are irrelev
 
 Benchmark consists of two identical PCSD server systems:
 
-* (R2208WTTVSBPP server system)[http://ark.intel.com/products/81820/Intel-Server-System-R2208WTTYS] , [documentation in case additional info on board/system is needed](http://www.intel.com/p/en_US/support/category/server/r2000wt/doc_guide)
+* [R2208WTTVSBPP server system](http://ark.intel.com/products/81820/Intel-Server-System-R2208WTTYS) , [documentation in case additional info on board/system is needed](http://www.intel.com/p/en_US/support/category/server/r2000wt/doc_guide)
 
-(2x Xeon E5-2695v3)[http://ark.intel.com/products/81057/Intel-Xeon-Processor-E5-2695-v3-35M-Cache-2_30-Ghz]: 2.3GHz base, 35M cache, 14 core -> 28 core with HT -> 56 cores per host  
+[2x Xeon E5-2695v3](http://ark.intel.com/products/81057/Intel-Xeon-Processor-E5-2695-v3-35M-Cache-2_30-Ghz): 2.3GHz base, 35M cache, 14 core -> 28 core with HT -> 56 cores per host  
 
 * 8x 8GB DDR4 Micron memory
 * 12x 300GB Intel S3500 SSD (in RAID5, 3TB of storage for OS)
@@ -44,3 +44,10 @@ Benchmark consists of two identical PCSD server systems:
 
 * FW info:
 Default BIOS settings (TurboBoost enabled, HyperThreading enabled)
+
+* OS info:
+Fedora Server 21, update with the latest updates 
+```
+$ uname –a 
+$ Linux dpdk1 3.17.8-300.fc21.x86_64 #1 SMP Thu Jan 8 23:32:49 UTC 2015 x86_64 x86_64 x86_64 GNU/Linux
+```
