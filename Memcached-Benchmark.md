@@ -2,7 +2,7 @@ The following describe the details of the Memcached benchmark making it reproduc
 
 ### Test bed:
 * **Server 1**: Memcache server
-* **Server 2**: Memcache Client - [memslap](http://docs.libmemcached.org/bin/memslap.html)
+* **Server 2**: Memcache Client - [memqslap](http://docs.libmemcached.org/bin/memqslap.html)
 
 ### Software
 
@@ -15,17 +15,17 @@ The following describe the details of the Memcached benchmark making it reproduc
   * hugepages define 2048,2048 pages
   * compile seastar
 
-6. sudo build/release/apps/memcached/memcached --network-stack native --dpdk-pmd --dhcp 0 --host-ipv4-addr $seastar_ip --netmask-ipv4-addr 255.255.255.0 --collectd 0 --smp <cpu>
+6. sudo build/release/apps/memcached/memcached --network-stack native --dpdk-pmd --dhcp 0 --host-ipv4-addr $seastar_ip --netmask-ipv4-addr 255.255.255.0 --collectd 0 --smp $cpu
 
 #### Server 2 (memaslap) Setup
 
 Disable irqbalance
 * Fix the irq smp_affinity of the 40Gb card to invoke each interrupt on a single cpu
 ```
-for <cpu> < 6 
+for $cpu < 6 
 for ((i = 0; i < 12; ++i)); do taskset -c $i memaslap -s $seastar_ip:11211 -t 60s -T 1 -c 60 -X 64 & done
 
-for <cpu> >= 6 
+for $cpu >= 6 
 for ((i = 0; i < 52; ++i)); do taskset -c $i memaslap -s $seastar_ip:11211 -t 60s -T 1 -c 60 -X 64 & done
 ```
 
