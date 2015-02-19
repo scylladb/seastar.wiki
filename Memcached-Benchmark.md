@@ -33,6 +33,7 @@ CPU	| Seastar Memcached with DPDK | Stock Memcached  (multi process)
 
 #### Server 2 (memaslap) Setup
 
+* memaslap from libmemcached-1.0.18
 * Disable irqbalance
 * Fix the irq smp_affinity of the 40Gb card to invoke each interrupt on a single cpu
 ```
