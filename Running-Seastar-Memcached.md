@@ -8,7 +8,7 @@ For seeing all the available options, use the following command:
 ```
 The output of the command above differentiates Seastar from Seastar Memcached options.
 
-For running Seastar Memcached with Seastar using 4 cpus, the server listening on the port 11212, and a per-cpu slab size of 640 megabytes, use the following command: 
+For running Seastar Memcached with Seastar using 4 cpus and the server listening on the port 11212, use the following command: 
 ```
-/PATH/TO/SEASTAR/build/release/apps/memcached/memcached -c 4 --max-slab-size 640 --port 11212
+/PATH/TO/SEASTAR/build/release/apps/memcached/memcached -c 4 --port 11212
 ```
