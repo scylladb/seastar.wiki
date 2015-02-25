@@ -1,4 +1,4 @@
-When you build Seastar, the executable file of Seastar Memcached will be automatically generated at _**/PATH/TO/SEASTAR/build/release/apps/memcached/**_. Instructions on how to build seastar can be found here: https://github.com/cloudius-systems/seastar/wiki/Building-Seastar.
+When you build Seastar, the executable file of Seastar Memcached will be automatically generated at _**/PATH/TO/SEASTAR/build/release/apps/memcached/**_. Instructions on how to build Seastar can be found here: https://github.com/cloudius-systems/seastar/wiki/Building-Seastar.
 
 Remember that Seastar Memcached runs on top of Seastar, then depending on what you want to achieve, you will need to deal with both Seastar and Seastar Memcached settings. It's very easy though.
 
