@@ -89,3 +89,29 @@ $ seabuild ./configure.py
 $ seabuild ninja-build
 ```
 
+# Building with a DPDK network backend
+
+* Setup host to compile seastar
+
+* Setup host to compile DPDK:
+   - Ubuntu
+```
+sudo apt-get install -y build-essential linux-image-extra-`uname -r`
+```
+
+* Prepare a DPDK SDK:
+  - Download the latest DPDK release: `wget http://dpdk.org/browse/dpdk/snapshot/dpdk-1.8.0.tar.gz`
+  - Untar it.
+  - Edit config/common_linuxapp: set CONFIG_RTE_MBUF_REFCNT  to 'n'.
+  - Start the tools/setup.sh script as root.
+  - Compile a linuxapp target (option 9).
+  - Install IGB_UIO module (option 11).
+  - Bind some physical port to IGB_UIO (option 17).
+  - Configure hugepage mappings (option 14/15).
+
+* Run a configure.py: 
+```
+./configure.py --dpdk-target <Path to untared dpdk-1.8.0 above>/x86_64-native-linuxapp-gcc 
+```
+
+* Run `ninja-build`.
