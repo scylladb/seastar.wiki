@@ -1,4 +1,4 @@
-* Build Seastar https://github.com/cloudius-systems/seastar/wiki/Building-Seastar.
+* Build Seastar [Building Seastar](https://github.com/cloudius-systems/seastar/wiki/Building-Seastar).
 
 * Seastar Memcached will be avialable at _**/PATH/TO/SEASTAR/build/release/apps/memcached/**_. 
 
