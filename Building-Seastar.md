@@ -102,7 +102,9 @@ sudo apt-get install -y build-essential linux-image-extra-`uname -r`
 * Prepare a DPDK SDK:
   - Download the latest DPDK release: `wget http://dpdk.org/browse/dpdk/snapshot/dpdk-1.8.0.tar.gz`
   - Untar it.
-  - Edit config/common_linuxapp: set CONFIG_RTE_MBUF_REFCNT  to 'n'.
+  - Edit config/common_linuxapp: 
+     - set CONFIG_RTE_MBUF_REFCNT  to 'n'.
+     - set CONFIG_RTE_MAX_MEMSEG to 4096
   - Start the tools/setup.sh script as root.
   - Compile a linuxapp target (option 9).
   - Install IGB_UIO module (option 11).
