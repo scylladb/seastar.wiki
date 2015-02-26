@@ -1,14 +1,20 @@
-When you build Seastar, the executable file of Seastar Memcached will be automatically generated at _**/PATH/TO/SEASTAR/build/release/apps/memcached/**_. Instructions on how to build Seastar can be found here: https://github.com/cloudius-systems/seastar/wiki/Building-Seastar.
+* Build Seastar https://github.com/cloudius-systems/seastar/wiki/Building-Seastar.
 
-Remember that Seastar Memcached runs on top of Seastar, then depending on what you want to achieve, you will need to deal with both Seastar and Seastar Memcached settings. It's very easy though.
+* Seastar Memcached will be avialable at _**/PATH/TO/SEASTAR/build/release/apps/memcached/**_. 
 
-For seeing all the available options, use the following command:
+* For seeing all the available options to run Seastar Memcached, use the following command:
 ```
 /PATH/TO/SEASTAR/build/release/apps/memcached/memcached -h
 ```
-The output of the command above differentiates Seastar from Seastar Memcached options.
 
-For running Seastar Memcached with Seastar using 4 cpus and the server listening on the port 11212, use the following command: 
+* Example command lines:
+
+  - For running Seastar Memcached with posix network stack, 4 cpus  and the server listening on the port 11212, use the following command: 
 ```
-/PATH/TO/SEASTAR/build/release/apps/memcached/memcached -c 4 --port 11212
+/PATH/TO/SEASTAR/build/release/apps/memcached/memcached --network-stack posix --smp 4 --port 11212
+```
+
+  - For running Seastar Memcached with DPDK backend, setting ip 192.168.10.1, netmask 255.255.255.0, 4 cpus  and the server listening on the port 11212, use the following command: 
+```
+sudo /PATH/TO/SEASTAR/build/release/apps/memcached/memcached --network-stack native --dpdk_pmd --dhcp 0 --host-ipv4-addr 192.168.0.1 --netmask-ipv4-addr 255.255.255.0 --smp 4 --port 11212
 ```
