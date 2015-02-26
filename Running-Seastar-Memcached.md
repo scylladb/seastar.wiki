@@ -6,7 +6,7 @@
 ```
 /PATH/TO/SEASTAR/build/release/apps/memcached/memcached -h
 ```
-* Running Seastar Memcached with posix network stack, 4 cpus, per-cpu slab size (max. memory to be used for items) of 640M and the server listening on the port 11212, use the following command:
+* Running Seastar Memcached with posix network stack, 4 cpus, per-cpu slab size (maximum memory to be used for items) of 640M (totaling 4*640M) and the server listening on the port 11212, use the following command:
 ```
 /PATH/TO/SEASTAR/build/release/apps/memcached/memcached --smp 4 --max-slab-size 640 --network-stack posix --port 11212
 ```
