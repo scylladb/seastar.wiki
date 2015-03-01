@@ -197,3 +197,6 @@ for ((i = 0; i < 52; ++i)); do taskset -c $i memaslap -s $seastar_ip:11211 -t 60
 
 ### Hardware
 Same as [HTTPD Test](https://github.com/cloudius-systems/seastar/wiki/HTTPD-benchmark#hardware)
+
+### Building Memcached
+[[Running Seastar Memcached]]
