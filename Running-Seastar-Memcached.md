@@ -5,8 +5,16 @@
 * For seeing all the available options to run Seastar Memcached, use the following command:
 ```
 /PATH/TO/SEASTAR/build/release/apps/memcached/memcached -h
+
+```
+* Running Seastar Memcached with posix network stack, 4 cpus, and the server listening on the default port, use the following command:
+```
+/PATH/TO/SEASTAR/build/release/apps/memcached/memcached --smp 4 --network-stack posix
 ```
 * Running Seastar Memcached with posix network stack, 4 cpus, per-cpu slab size (maximum memory to be used for items) of 100M (totaling 4*100M) and the server listening on the default port, use the following command:
+
+*** NOTE ***: If per-cpu slab size wasn't specified, Seastar Memcached will consume all the memory available to the Seastar instance, which can be changed via parameter -m.
+
 ```
 /PATH/TO/SEASTAR/build/release/apps/memcached/memcached --smp 4 --max-slab-size 100 --network-stack posix
 ```
