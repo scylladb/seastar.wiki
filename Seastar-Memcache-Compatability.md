@@ -25,10 +25,12 @@ The following operations are note yet supported:
 - shutdown
 
 Protocols:
+
 Text - supported
 Binary - Not supported
 
 Transport:
+
 TCP - supported
 UDP - supported
 
