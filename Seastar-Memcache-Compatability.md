@@ -25,14 +25,12 @@ The following operations are note yet supported:
 - shutdown
 
 Protocols:
-
-Text - supported
-Binary - Not supported
+* Text - supported
+* Binary - Not supported
 
 Transport:
-
-TCP - supported
-UDP - supported
+* TCP - supported
+* UDP - supported
 
 Found a feature you need in the the unsupported list?
 Let us know, or send a patch!
