@@ -1,4 +1,4 @@
-Seastar memcache is a compatible with stock memcache.
+Seastar memcache is a compatible with stock memcache.  
 ## operations
 The following operations are supported:
 - set
