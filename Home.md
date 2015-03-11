@@ -48,5 +48,6 @@ See the [[Tutorial]] or look at the [[Sample applications]].
 * [[Memcached Benchmark]]
 
 ### Memcache
+* [[Running Seastar Memcached]]
 * [[Seastar Memcache Compatibility]]
 * [[Memcached Benchmark]]
