@@ -135,17 +135,45 @@ Examples include:
 
 The type `future<int>` variable holds an int that will eventually be available - at this point might already be available, or might not be available yet. The method available() tests if a value is already available, and the method get() gets the value. The type `future<>` indicates something which will eventually complete, but not return any value.
 
-A future is usually returned by a so-called *promise*, a function which returns a future and arranges for this future to be eventually completed. One simple example is Seastar's function sleep():
+A future is usually returned by a **promise**, a function which returns a future and arranges for this future to be eventually completed. One simple example is Seastar's function sleep():
 
 ```c++
 future<> sleep(std::chrono::duration<Rep, Period> dur);
 ```
 
-A **continuation** is a callback (typically a lambda) to run 
+This function arranges a timer so that the returned future becomes available (without an associated value) when the given time duration elapses.
+
+A **continuation** is a callback (typically a lambda) to run when a future becomes available. A continuation is attached to a future with the `then()` method. Here is a simple example:
+
+```c++
+#include "core/app-template.hh"
+#include "core/sleep.hh"
+#include <iostream>
+
+int main(int argc, char** argv) {
+    app_template app;
+    app.run(argc, argv, [] {
+        std::cout << "Sleeping... " << std::flush;
+        using namespace std::chrono_literals;
+        sleep(1s).then([] {
+            std::cout << "Done.\n";
+            engine_exit();
+        });
+    });
+}
+```
+
+In this example we see us getting a `sleep(1s)` future, and attaching to it a continuation which prints a message and exits. The future will become available after 1 second passed, at which point the continuation is executed. Running this program, we indeed see the message "Sleeping..." immediately, and one second later the message "Done." appears and the program exits.
+
+CONTINUE HERE: talk about running two sleeps in parallel. 
+talk about continuations being run immediately or scheduled for later.
 
 # Capturing state in continuations
 
 # Handling exceptions
+
+# Chaining continuations
+talk about the return from then, and returning a future and chaning more thens.
 
 # User-defined command-line options
 # Debugging a Seastar program
