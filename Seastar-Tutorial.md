@@ -25,6 +25,12 @@ As in this example, each Seastar program must define, and run, an `app_template`
 
 The `engine_exit()` call is necessary in this example. Otherwise, the the event loops continue indefinitely, and the program will hang after printing the "Hello world" message. In a more typical Seastar program, the application will indeed wish the event loop and, for example, process incoming packets, until explicitly exited.
 
+To compile this program, use the command
+
+```sh
+c++ `pkg-config --cflags --libs build/release/seastar.pc` tut/01.cc
+```
+
 # User-defined command-line options
 # Debugging a Seastar program
 handle SIGUSR1 pass noprint
