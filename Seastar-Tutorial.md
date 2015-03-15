@@ -41,7 +41,7 @@ $
 ```
 
 # Seastar threads
-
+As explained above, Seastar-based programs run a single thread on each CPU. Each of these threads runs its own copy of the event loop, known as the *engine* in Seastar nomenclature.
 
 # User-defined command-line options
 # Debugging a Seastar program
