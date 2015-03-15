@@ -43,6 +43,25 @@ $
 # Seastar threads
 As explained in the introduction, Seastar-based programs run a single thread on each CPU. Each of these threads runs its own event loop, known as the *engine* in Seastar nomenclature. By default, the Seastar application will take over all the available cores, starting one thread per core. We can see this with the following program:
 
+```C++
+#include "core/app-template.hh"
+#include "core/reactor.hh"
+#include <iostream>
+
+int main(int argc, char** argv) {
+    app_template app;
+    app.run(argc, argv, [] {
+            std::cout << smp::count << "\n";
+            engine_exit();
+    });
+}
+```
+
+```
+$ ./a.out
+4
+```
+
 
 # User-defined command-line options
 # Debugging a Seastar program
