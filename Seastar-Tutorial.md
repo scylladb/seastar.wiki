@@ -71,7 +71,9 @@ The user can pass a command line paramter, `-c`, to tell Seastar to start fewer 
 $ ./a.out -c2
 2
 ```
-For the sake of achieving best performance, 
+When the machine is configured as in the example above - two cores with two hyperthreads on each - and only two threads are requested, Seastar ensures that each thread is pinned to a different core, and we don't get the two threads competing as hyperthreads of the same core (which would, of course, damage performance).
+
+
 
 # Seastar memory
 
