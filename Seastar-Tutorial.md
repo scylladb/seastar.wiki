@@ -41,7 +41,8 @@ $
 ```
 
 # Seastar threads
-As explained above, Seastar-based programs run a single thread on each CPU. Each of these threads runs its own copy of the event loop, known as the *engine* in Seastar nomenclature.
+As explained in the introduction, Seastar-based programs run a single thread on each CPU. Each of these threads runs its own event loop, known as the *engine* in Seastar nomenclature. By default, the Seastar application will take over all the available cores, starting one thread per core. We can see this with the following program:
+
 
 # User-defined command-line options
 # Debugging a Seastar program
