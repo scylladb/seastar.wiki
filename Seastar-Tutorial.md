@@ -21,9 +21,9 @@ int main(int argc, char** argv) {
 
 ```
 
-As in this example, each Seastar program must define, and run, an `app_template` object. This object starts the main event loop on one or more CPUs, and then runs the given function (in this case an unnamed function, a *lambda*) once.
+As in this example, each Seastar program must define, and run, an `app_template` object. This object starts the Seastar engine (the main event loop) on one or more CPUs, and then runs the given function (in this case an unnamed function, a *lambda*) once.
 
-The `engine_exit()` call is necessary in this example. Otherwise, the the event loops continue indefinitely, and the program will hang after printing the "Hello world" message. In a more typical Seastar program, the application will indeed wish the event loop and, for example, process incoming packets, until explicitly exited.
+The `engine_exit()` call is necessary in this example. Otherwise, the the event loops continue indefinitely, and the program will hang after printing the "Hello world" message. In a more typical Seastar program, the application will indeed wish the event loop and process incoming packets (for example), until explicitly exited. `engine_exit()` exits all event loops on all cpus, causing `app.run` to return. It should be used instead of the regular C `exit()`, to allow for proper cleanups when necessary (we'll discuss these cleanups later).
 
 To compile this program, use the command
 
