@@ -28,7 +28,7 @@ The `engine_exit()` call is necessary in this example. Otherwise, the the event 
 To compile this program, use the command
 
 ```sh
-c++ `pkg-config --cflags --libs build/release/seastar.pc` tut/01.cc
+c++ `pkg-config --cflags --libs build/release/seastar.pc` getting-started.cc
 ```
 
 # User-defined command-line options
