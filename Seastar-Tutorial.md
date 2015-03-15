@@ -135,7 +135,7 @@ Examples include:
 
 The type `future<int>` variable holds an int that will eventually be available - at this point might already be available, or might not be available yet. The method available() tests if a value is already available, and the method get() gets the value. The type `future<>` indicates something which will eventually complete, but not return any value.
 
-A future is usually returned by a **promise**, a function which returns a future and arranges for this future to be eventually completed. One simple example is Seastar's function sleep():
+A future is usually returned by a **promise**, a function or object which returns a future and arranges for this future to be eventually completed. One simple example is Seastar's function sleep():
 
 ```c++
 future<> sleep(std::chrono::duration<Rep, Period> dur);
