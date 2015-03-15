@@ -81,9 +81,40 @@ terminate called after throwing an instance of 'std::runtime_error'
 abort (core dumped)
 ```
 
+The error is an exception thrown from app.run, which we did not catch, leading to this ugly uncaught-exception crash. It is better to catch this sort of startup exceptions, and exit gracefully without a core dump:
+
+```c++
+#include "core/app-template.hh"
+#include "core/reactor.hh"
+#include <iostream>
+#include <stdexcept>
+
+int main(int argc, char** argv) {
+    app_template app;
+    try {
+        app.run(argc, argv, [] {
+            std::cout << smp::count << "\n";
+            engine_exit();
+        });
+    } catch(std::runtime_error &e) {
+        std::cerr << "Couldn't start application: " << e.what() << "\n";
+        return 1;
+    }
+    return 0;
+}
+```
+```
+$ ./a.out -c5
+Couldn't start application: insufficient processing units
+```
+
+Note that catching the exceptions this way does **not** catch exceptions thrown in the application's actual asynchronous code. We will discuss these later in this tutorial.
+
 # Seastar memory
 
 # Introducing futures
+
+# Handling exceptions
 
 # User-defined command-line options
 # Debugging a Seastar program
