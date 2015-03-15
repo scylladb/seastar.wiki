@@ -121,7 +121,9 @@ $ ./a.out -m10T
 Couldn't start application: insufficient physical memory
 ```
 
-# Introducing futures
+# Introducing futures and continuations
+Talk about continuation, chaining, and parallelism (starting two futures without chaining).
+# Capturing state in continuations
 
 # Handling exceptions
 
