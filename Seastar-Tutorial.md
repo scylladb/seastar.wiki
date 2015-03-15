@@ -3,3 +3,19 @@ This is a new experimental tutorial. Please refer to [the original tutorial](htt
 # Introduction
 Talk about Seastar, event-driven programming, shared-nothing, and futures and promises
 # Getting started
+
+```c++
+#include "core/app-template.hh"
+#include "core/reactor.hh"
+#include <iostream>
+
+int main(int argc, char** argv) {
+    app_template app;
+    app.run(argc, argv, [] {
+            std::cout << "Hello world\n";
+            engine().exit(0);
+    });
+}
+```
+
+# User-defined command-line options
