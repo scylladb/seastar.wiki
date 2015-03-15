@@ -73,7 +73,13 @@ $ ./a.out -c2
 ```
 When the machine is configured as in the example above - two cores with two hyperthreads on each - and only two threads are requested, Seastar ensures that each thread is pinned to a different core, and we don't get the two threads competing as hyperthreads of the same core (which would, of course, damage performance).
 
-
+We cannot start more threads than the number of hardware threads, as allowing this will be grossly inefficient. Trying it will result in an error:
+```
+$ ./a.out -c5
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  insufficient processing units
+abort (core dumped)
+```
 
 # Seastar memory
 
