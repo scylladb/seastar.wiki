@@ -20,6 +20,6 @@ int main(int argc, char** argv) {
 }
 ```
 
-A Seastar program must define, and run, an `app_template`.
+As in this example, each Seastar program must define, and run, an `app_template` object. This object starts the main event loop on one or more CPUs, and then runs the given function (in this case an unnamed function, a *lambda*) once.
 
 # User-defined command-line options
