@@ -115,6 +115,12 @@ As explained in the introduction, Seastar applications shard their memory. Each 
 
 By default, the machine's **entire memory** except a small reservation left for the OS (defaulting to 512 MB) is pre-allocated for the application in this manner. This default can be changed by *either* changing the amount reserved for the OS (not used by Seastar) with the `--reserve-memory` option, or by explicitly giving the amount of memory given to the Seastar application, with the `-m` option. This amount of memory can be in bytes, or using the units "k", "M", "G" or "T". These units use the power-of-two values: "M" is a **mebibyte**, 2^20 (=1,048,576) bytes, not a **megabyte** (10^6 or 1,000,000 bytes).
 
+Trying to give Seastar more memory than physical memory immediately fails:
+```
+$ ./a.out -m10T
+Couldn't start application: insufficient physical memory
+```
+
 # Introducing futures
 
 # Handling exceptions
