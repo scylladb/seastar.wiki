@@ -57,14 +57,25 @@ int main(int argc, char** argv) {
 }
 ```
 
-On a machine with 4 hardware threads (two physical cores, and hyperthreading enabled), Seastar will by default start 4 engine threads:
+On a machine with 4 hardware threads (two cores, and hyperthreading enabled), Seastar will by default start 4 engine threads:
 
 ```
 $ ./a.out
 4
 ```
 
+Each of these 4 engine threads will be pinned (a la **taskset(1)**) to a different hardware thread.
 
+The user can pass a command line paramter, `-c`, to tell Seastar to start fewer threads than the available number of hardware threads. For example, to start Seastar on only 2 threads, the user can do:
+```
+$ ./a.out -c2
+2
+```
+For the sake of achieving best performance, 
+
+# Seastar memory
+
+# Introducing futures
 
 # User-defined command-line options
 # Debugging a Seastar program
