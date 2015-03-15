@@ -23,6 +23,8 @@ int main(int argc, char** argv) {
 
 As in this example, each Seastar program must define, and run, an `app_template` object. This object starts the main event loop on one or more CPUs, and then runs the given function (in this case an unnamed function, a *lambda*) once.
 
+The `engine_exit()` call is necessary in this example. Otherwise, the the event loops continue indefinitely, and the program will hang after printing the "Hello world" message. In a more typical Seastar program, the application will indeed wish the event loop and, for example, process incoming packets, until explicitly exited.
+
 # User-defined command-line options
 # Debugging a Seastar program
 handle SIGUSR1 pass noprint
