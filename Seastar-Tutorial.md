@@ -4,6 +4,8 @@ This is a new experimental tutorial. Please refer to [the original tutorial](htt
 Talk about Seastar, event-driven programming, shared-nothing, and futures and promises
 # Getting started
 
+The simplest Seastar program is this:
+
 ```c++
 #include "core/app-template.hh"
 #include "core/reactor.hh"
@@ -17,5 +19,7 @@ int main(int argc, char** argv) {
     });
 }
 ```
+
+A Seastar program must define, and run, an `app_template`.
 
 # User-defined command-line options
