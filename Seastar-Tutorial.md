@@ -31,6 +31,15 @@ To compile this program, use the command
 c++ `pkg-config --cflags --libs build/release/seastar.pc` getting-started.cc
 ```
 
+Linux's pkg-config tool is useful for easily determining the compilation and linking paramters needed for various libraries, including Seastar.
+
+The program now runs as expected:
+```
+$ ./a.out
+Hello world
+$
+```
+
 # User-defined command-line options
 # Debugging a Seastar program
 handle SIGUSR1 pass noprint
