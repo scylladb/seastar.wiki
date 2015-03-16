@@ -202,10 +202,31 @@ void f() {
 }
 ```
 
-CONTINUE HERE: talk about running two sleeps in parallel. 
-talk about continuations being run immediately or scheduled for later.
+So far, this example was not very interesting - there is no parallelism, and the same thing could have been achieved by the normal blocking Posix `sleep()`. Things become much more interesting when we start several sleep() futures in parallel, and attach a different continuation to each. Futures and continuation make parallelism very easy and natural:
+
+```c++
+#include "core/sleep.hh"
+#include <iostream>
+
+void f() {
+    std::cout << "Sleeping... " << std::flush;
+    using namespace std::chrono_literals;
+    sleep(200ms).then([] { std::cout << "200ms " << std::flush; });
+    sleep(100ms).then([] { std::cout << "100ms " << std::flush; });
+    sleep(1s).then([] { std::cout << "Done.\n"; engine_exit(); });
+}
+```
+
+Each `sleep()` and `then()` call returns immediately: `sleep()` just starts the requested timer, and `then()` sets up the function to call when the timer expires. So all three lines happen immediately and f returns. Only then, the event loop starts to wait for the three outstanding futures to become ready, and when each one becomes ready, the continuation attached to it is run. The output of the above program is of course:
+```
+$ ./a.out
+Sleeping... 100ms 200ms Done.
+```
+
 
 # Capturing state in continuations
+
+talk about continuations being run immediately or scheduled for later (saved in heap).
 
 # Handling exceptions
 
