@@ -242,9 +242,11 @@ void f() {
 }
 ```
 
-The function `slow()` deserves more explanation. As usual, this function returns a future<int> immediately, and doesn't wait for the sleep to complete, and the code in `f()` can chain a continuation to this future's completion. The returned future returned by `slow()` is itself a chain of futures: It will become ready once sleep's future becomes ready and then the value 3 is returned. See below for a more detailed explanation of how chaining works.
+The function `slow()` deserves more explanation. As usual, this function returns a future<int> immediately, and doesn't wait for the sleep to complete, and the code in `f()` can chain a continuation to this future's completion. The future returned by `slow()` is itself a chain of futures: It will become ready once sleep's future becomes ready and then the value 3 is returned. See below for a more detailed explanation of how chaining works.
 
 This example begins to show the convenience of the futures programming model, which allows the programmer to neatly encapsulate complex asynchronous operations. slow() might involve a complex asynchronous operation requiring multiple steps, but its user can use it just as easily as a simple sleep(), and Seastar's engine takes care of running the continuations whose futures have become ready at the right time.
+
+**CONTINUE HERE**: mention futures may already be ready when then() is called, which works well (and more efficiently because the continuation is run immediately instead of letting the event loop deal with it). introduce make_ready_future<3>. Say its then() is run immediately. Say how slow()'s return 3 is actually a shortcut to return make_ready_future<3>. A function future<int> fast() can return make_ready_future<3> or as a shortcut, just return 3. We used already used this shortcut in the slow() example above.
 
 # Capturing state in continuations
 
