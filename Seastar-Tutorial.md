@@ -25,6 +25,8 @@ As we do in this example, each Seastar program must define and run, an `app_temp
 
 The `engine_exit()` call is necessary in this example. Otherwise, the the event loops continue indefinitely, and the program will hang after printing the "Hello world" message. In a more typical Seastar program, the application will indeed wish the event loop remains alive, and process incoming packets (for example), until explicitly exited. `engine_exit()` exits all event loops on all cpus, causing `app.run` to return. It should be used instead of the regular C `exit()`, to allow for proper cleanups when necessary (we'll discuss these cleanups later).
 
+This tutorial assumes that you are building your Seastar program within the Seastar project directory, and that you have already built Seastar. Follow the instructions in [[Building Seastar|Building-Seastar]], then add this program as `getting-started.cc` at the top level of the project.
+
 To compile this program, use the command
 
 ```sh
