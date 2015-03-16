@@ -223,15 +223,17 @@ $ ./a.out
 Sleeping... 100ms 200ms Done.
 ```
 
+`sleep()` returns `future<>`, meaning it will complete at a future time, but once complete, does not return any value. More interesting futures do specify a value of any type (or multiple values) that will become available later. In the following example, we have a function returning a `future<int>`, and a continuation to be run once this value becomes available. Note how the continuation gets the future's value as a parameter:
 
 # Capturing state in continuations
 
 talk about continuations being run immediately or scheduled for later (saved in heap).
 
-# Handling exceptions
-
 # Chaining continuations
 talk about the return from then, and returning a future and chaning more thens.
+
+# Handling exceptions
+
 
 # User-defined command-line options
 # Debugging a Seastar program
