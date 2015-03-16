@@ -165,6 +165,43 @@ int main(int argc, char** argv) {
 
 In this example we see us getting a `sleep(1s)` future, and attaching to it a continuation which prints a message and exits. The future will become available after 1 second passed, at which point the continuation is executed. Running this program, we indeed see the message "Sleeping..." immediately, and one second later the message "Done." appears and the program exits.
 
+To avoid repeating the boilerplate "app_engine" part in every code example in this tutorial, let's create a simple main() with which we will compile the following examples. This main just calls the function `void f()`, and does the appropriate exception handling:
+
+```c++
+#include "core/app-template.hh"
+#include <iostream>
+#include <stdexcept>
+
+extern void f();
+
+int main(int argc, char** argv) {
+    app_template app;
+    try {
+        app.run(argc, argv, f);
+    } catch(std::runtime_error &e) {
+        std::cerr << "Couldn't start application: " << e.what() << "\n";
+        return 1;
+    }
+    return 0;
+}
+```
+
+Compiling together with this `main.cc`, the above sleep() example code becomes:
+
+```
+#include "core/sleep.hh"
+#include <iostream>
+
+void f() {
+    std::cout << "Sleeping... " << std::flush;
+    using namespace std::chrono_literals;
+    sleep(1s).then([] {
+        std::cout << "Done.\n";
+        engine_exit();
+    });
+}
+```
+
 CONTINUE HERE: talk about running two sleeps in parallel. 
 talk about continuations being run immediately or scheduled for later.
 
