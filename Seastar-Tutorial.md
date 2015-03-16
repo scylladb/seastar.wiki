@@ -225,15 +225,38 @@ Sleeping... 100ms 200ms Done.
 
 `sleep()` returns `future<>`, meaning it will complete at a future time, but once complete, does not return any value. More interesting futures do specify a value of any type (or multiple values) that will become available later. In the following example, we have a function returning a `future<int>`, and a continuation to be run once this value becomes available. Note how the continuation gets the future's value as a parameter:
 
+```c++
+#include "core/sleep.hh"
+#include <iostream>
+
+future<int> slow() {
+    using namespace std::chrono_literals;
+    return sleep(100ms).then([] { return 3; });
+}
+
+void f() {
+    slow().then([] (int val) {
+        std::cout << "Got " << val << "\n";
+        engine_exit();
+    });
+}
+```
+
+The function `slow()` deserves more explanation. As usual, this function returns a future<int> immediately, and doesn't wait for the sleep to complete, and the code in `f()` can chain a continuation to this future's completion. The returned future returned by `slow()` is itself a chain of futures: It will become ready once sleep's future becomes ready and then the value 3 is returned. See below for a more detailed explanation of how chaining works.
+
+This example begins to show the convenience of the futures programming model, which allows the programmer to neatly encapsulate complex asynchronous operations. slow() might involve a complex asynchronous operation requiring multiple steps, but its user can use it just as easily as a simple sleep(), and Seastar's engine takes care of running the continuations whose futures have become ready at the right time.
+
 # Capturing state in continuations
 
 talk about continuations being run immediately or scheduled for later (saved in heap).
 
-# Chaining continuations
-talk about the return from then, and returning a future and chaning more thens.
+# More about chaining continuations
+We already saw chaining example in slow() above. talk about the return from then, and returning a future and chaning more thens.
 
 # Handling exceptions
 
+# More about Seastar's event loop
+Mention the event loop (scheduler). remind that continuations on the same thread do not run in parallel, so do not need locks, atomic variables, etc (different threads shouldn't access the same data - more on that below). continuations obviously must not use blocking operations, or they block the whole thread.
 
 # User-defined command-line options
 # Debugging a Seastar program
