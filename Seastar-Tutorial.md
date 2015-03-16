@@ -18,22 +18,21 @@ int main(int argc, char** argv) {
             engine_exit();
     });
 }
-
 ```
 
 As we do in this example, each Seastar program must define and run, an `app_template` object. This object starts the main event loop (the Seastar *engine*) on one or more CPUs, and then runs the given function - in this case an unnamed function, a *lambda* - once.
 
 The `engine_exit()` call is necessary in this example. Otherwise, the the event loops continue indefinitely, and the program will hang after printing the "Hello world" message. In a more typical Seastar program, the application will indeed wish the event loop remains alive, and process incoming packets (for example), until explicitly exited. `engine_exit()` exits all event loops on all cpus, causing `app.run` to return. It should be used instead of the regular C `exit()`, to allow for proper cleanups when necessary (we'll discuss these cleanups later).
 
-This tutorial assumes that you are building your Seastar program within the Seastar project directory, and that you have already built Seastar. Follow the instructions in [[Building Seastar|Building-Seastar]], then add this program as `getting-started.cc` at the top level of the project.
+To compile this program, first make sure you have downloaded and built Seastar (see instructions in  [[Building Seastar|Building-Seastar]]). Below we'll use the symbol `$SEASTAR` to refer to the directory where Seastar was built (Seastar doesn't yet have a "make install" feature).
 
-To compile this program, use the command
+Now, put the the above program in a source file anywhere you want, let's call the file `getting-started.cc`. You can compile it with the following command:
 
 ```sh
-c++ `pkg-config --cflags --libs build/release/seastar.pc` getting-started.cc
+c++ `pkg-config --cflags --libs $SEASTAR/build/release/seastar.pc` getting-started.cc
 ```
 
-Linux's pkg-config tool is useful for easily determining the compilation and linking paramters needed for various libraries, including Seastar.
+Linux's pkg-config is a useful tool for easily determining the compilation and linking parameters needed for using various libraries - such as Seastar.
 
 The program now runs as expected:
 ```
