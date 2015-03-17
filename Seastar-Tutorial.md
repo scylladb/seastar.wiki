@@ -247,6 +247,7 @@ The function `slow()` deserves more explanation. As usual, this function returns
 
 This example begins to show the convenience of the futures programming model, which allows the programmer to neatly encapsulate complex asynchronous operations. slow() might involve a complex asynchronous operation requiring multiple steps, but its user can use it just as easily as a simple sleep(), and Seastar's engine takes care of running the continuations whose futures have become ready at the right time.
 
+## Ready futures
 A future value might already be ready when `then()` is called. This important case is optimized, and the continuation is run immediately instead of being saved to be run later in the next iteration of the event loop. `make_ready_future<>` can be used to return a future which is already ready. For example:
 
 
