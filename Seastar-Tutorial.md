@@ -248,7 +248,11 @@ The function `slow()` deserves more explanation. As usual, this function returns
 This example begins to show the convenience of the futures programming model, which allows the programmer to neatly encapsulate complex asynchronous operations. slow() might involve a complex asynchronous operation requiring multiple steps, but its user can use it just as easily as a simple sleep(), and Seastar's engine takes care of running the continuations whose futures have become ready at the right time.
 
 ## Ready futures
-A future value might already be ready when `then()` is called. This important case is optimized, and the continuation is run immediately instead of being saved to be run later in the next iteration of the event loop. `make_ready_future<>` can be used to return a future which is already ready. For example:
+A future value might already be ready when `then()` is called to chain a continuation to it. This important case is optimized, and *usually* the continuation is run immediately instead of being registered to run later in the next iteration of the event loop.
+
+The implementation of `then()` holds a counter of such immediately-run continuation, and after many continuations have been run immediately without returning to the event loop (currently the limit is 256), the next continuation is deferred to the event loop in any case. This is important because in some cases (such as future-based looping, which we discuss later) we could find that each ready continuation spawns a new one, and without this limit we can starve event loop. It important not to starve the event loop, as this would starve continuations of futures that weren't ready but have now become ready, and also starve the important  **polling** done by the event loop (e.g., checking whether there is new activity on the network card).
+
+`make_ready_future<>` can be used to return a future which is already ready. For example:
 
 
 **CONTINUE HERE**: mention futures may already be ready when then() is called, which works well (and more efficiently because the continuation is run immediately instead of letting the event loop deal with it). introduce make_ready_future<3>. Say its then() is run immediately. Say how slow()'s return 3 is actually a shortcut to return make_ready_future<3>. A function future<int> fast() can return make_ready_future<3> or as a shortcut, just return 3. We used already used this shortcut in the slow() example above.
