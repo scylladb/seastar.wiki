@@ -254,9 +254,21 @@ This optimization is done *usually*, though sometimes it is avoided: The impleme
 
 `make_ready_future<>` can be used to return a future which is already ready. The following example is identical to the previous one, except the promise function `fast()` returns a future which is already ready, and not one which will be ready in a second as in the previous example. The nice thing is that the consumer of the future does not care, and uses the future in the same way in both cases.
 
+```c++
+#include "core/future.hh"
+#include <iostream>
 
+future<int> fast() {
+    return make_ready_future<int>(3);
+}
 
-**CONTINUE HERE**: mention futures may already be ready when then() is called, which works well (and more efficiently because the continuation is run immediately instead of letting the event loop deal with it). introduce make_ready_future<3>. Say its then() is run immediately. Say how slow()'s return 3 is actually a shortcut to return make_ready_future<3>. A function future<int> fast() can return make_ready_future<3> or as a shortcut, just return 3. We used already used this shortcut in the slow() example above.
+void f() {
+    fast().then([] (int val) {
+        std::cout << "Got " << val << "\n";
+        engine_exit();
+    });
+}
+```
 
 # Capturing state in continuations
 
