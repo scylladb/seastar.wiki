@@ -272,7 +272,7 @@ void f() {
 
 # Capturing state in continuations
 
-talk about continuations being run immediately or scheduled for later (saved in heap).
+We've already seen that Seastar *continuations* are lambdas, passed to the `then()` method of a future. In the examples we've seen so far, lambdas have been nothing more than anonymous functions. But C++11 lambdas have one more trick up their sleeve, which is extremely important for future-based asynchronous programming in Seastar: Lambdas can **capture** state. Consider the following example:
 
 # More about chaining continuations
 We already saw chaining example in slow() above. talk about the return from then, and returning a future and chaning more thens.
