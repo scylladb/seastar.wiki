@@ -1,4 +1,5 @@
-This is a new experimental tutorial. Please refer to [the original tutorial](https://github.com/cloudius-systems/seastar/wiki/Tutorial) for a different one.
+This is a new tutorial, intended for beginners who want to learn Seastar step by step.
+Please also refer to [the original tutorial](https://github.com/cloudius-systems/seastar/wiki/Tutorial) for a different one.
 
 # Introduction
 Talk about Seastar, event-driven programming, shared-nothing, and futures and promises. Give a taste of Seastar - a very short working Seastar super-efficient http server (or something similar).
@@ -274,6 +275,29 @@ void f() {
 
 We've already seen that Seastar *continuations* are lambdas, passed to the `then()` method of a future. In the examples we've seen so far, lambdas have been nothing more than anonymous functions. But C++11 lambdas have one more trick up their sleeve, which is extremely important for future-based asynchronous programming in Seastar: Lambdas can **capture** state. Consider the following example:
 
+```c++
+#include "core/sleep.hh"
+#include <iostream>
+
+future<int> incr(int i) {
+    using namespace std::chrono_literals;
+    return sleep(10ms).then([i] { return i + 1; });
+}
+
+void f() {
+    incr(3).then([] (int val) {
+        std::cout << "Got " << val << "\n";
+        engine_exit();
+    });
+}
+```
+
+The future operation `incr(i)` takes some time to complete (it needs to sleep a bit first :wink:), and in that duration, it needs to save the `i` value it is working on. In the early event-driven programming models, the programmer needed to explicitly define an object for holding this state, and to manage all these objects. Everything is much simpler in Seastar, with C++11's lambdas: The *capture syntax* `[i]` in the above example means that the value of i, as it existed when incr() was called() is captured into the lambda. The lambda is not just a function - it is in fact an *object*, with both code and data. In essence, the compiler created for us automatically the state object, and we neither need to define it, nor to keep track of it (it gets saved together with the continuation, when the continuation is deferred, and gets deleted automatically after the continuation runs).
+
+One implementation detail worth understanding is that when a continuation has captured state and is run immediately, this capture incurs no runtime overhead. However, when the continuation cannot be run immediately (because the future is not yet ready) and needs to be saved till later, memory needs to be allocated on the heap for this data, and the continuation's captured data needs to be copied there. This has runtime overhead, but it is unavoidable, and is very small compared to the parallel overhead in the threaded programming model (in a threaded program, this sort of state usually resides on the stack of the blocked thread, but the stack is much larger than our tiny capture state, takes up a lot of memory and causes a lot of cache pollution on context switches between those threads).
+
+TODO: in the above example we captured i by value (a copy of i was saved into the lambda). talk about  capture by reference (dangerous!), capture by move (excellent, this is why we need c++14), give example with unique_ptr.
+
 # More about chaining continuations
 We already saw chaining example in slow() above. talk about the return from then, and returning a future and chaning more thens.
 
@@ -281,6 +305,20 @@ We already saw chaining example in slow() above. talk about the return from then
 
 # More about Seastar's event loop
 Mention the event loop (scheduler). remind that continuations on the same thread do not run in parallel, so do not need locks, atomic variables, etc (different threads shouldn't access the same data - more on that below). continuations obviously must not use blocking operations, or they block the whole thread.
+
+Talk about polling that we currently do, and how today even sleep() or waiting for incoming connections or whatever, takes 100% of all CPUs.
+
+# More about sharding
+
+# Introducing Seastar's network stack
+
+Mention that our main mode of operation is to take a L2 (Ethernet) interface (vhost or dpdk) and on top of it we built (in Seastar itself) an L3 interface (TCP/IP). Start to give examples of connect, read, write, temporary-buffer, etc.
+
+# Distributed
+
+# Shared-ptr
+
+About how useful lw_shared_ptr is for capture.
 
 # User-defined command-line options
 # Debugging a Seastar program
