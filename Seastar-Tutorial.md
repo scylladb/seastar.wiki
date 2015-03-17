@@ -1,7 +1,7 @@
 This is a new experimental tutorial. Please refer to [the original tutorial](https://github.com/cloudius-systems/seastar/wiki/Tutorial) for a different one.
 
 # Introduction
-Talk about Seastar, event-driven programming, shared-nothing, and futures and promises
+Talk about Seastar, event-driven programming, shared-nothing, and futures and promises. Give a taste of Seastar - a very short working Seastar super-efficient http server (or something similar).
 # Getting started
 
 The simplest Seastar program is this:
