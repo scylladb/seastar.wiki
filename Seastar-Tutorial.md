@@ -296,7 +296,44 @@ The future operation `incr(i)` takes some time to complete (it needs to sleep a 
 
 One implementation detail worth understanding is that when a continuation has captured state and is run immediately, this capture incurs no runtime overhead. However, when the continuation cannot be run immediately (because the future is not yet ready) and needs to be saved till later, memory needs to be allocated on the heap for this data, and the continuation's captured data needs to be copied there. This has runtime overhead, but it is unavoidable, and is very small compared to the parallel overhead in the threaded programming model (in a threaded program, this sort of state usually resides on the stack of the blocked thread, but the stack is much larger than our tiny capture state, takes up a lot of memory and causes a lot of cache pollution on context switches between those threads).
 
-TODO: in the above example we captured i by value (a copy of i was saved into the lambda). talk about  capture by reference (dangerous!), capture by move (excellent, this is why we need c++14), give example with unique_ptr.
+In the above example, we captured `i` *by value* - i.e., a copy of the value of `i` was saved into the continuation. C++ has two additional capture options: capturing by *reference* and capturing by *move*:
+
+Using capture-by-reference in a continuation is almost always a mistake, and would lead to serious bugs. For example, if in the above example we captured a reference to i, instead of a copy to it,
+```c++
+future<int> incr(int i) {
+    using namespace std::chrono_literals;
+    return sleep(10ms).then([&i] { return i + 1; });   // Oops, the "&" here is wrong.
+}
+```
+this would have meant that the continuation would contain the address of `i`, not its value. But `i` is a stack variable, and the incr() function returns immediately, so when the continuation eventually gets to run, long after incr() returns, this address will contain unrelated content.
+
+Using capture-by-*move* in continuations, on the other hand, is valid and very useful in Seastar applications. By **moving** an object into a continuation, we transfer ownership of this object to the continuation, and make it easy for the object to be automatically deleted when the continuation ends. For example, consider a function taking a std::unique_ptr<T>.
+```c++
+int do_something(std::unique_ptr<T> obj) {
+     // do some computation based on the contents of obj, let's say the result is 17
+     return 17;
+     // at this point, obj goes out of scope so the compiler delete()s it.  
+```
+By using unique_ptr in this way, the caller passes an object to the function, but tells it the object is now its exclusive responsibility - and when the function is done with the object, it should delete the object. How do we use unique_ptr in a continuation? The following won't work:
+
+```c++
+future<int> slow_do_something(std::unique_ptr<T> obj) {
+    using namespace std::chrono_literals;
+    return sleep(10ms).then([obj] { return do_something(std::move(obj))}); // WON'T COMPILE
+}
+```
+
+The problem is that a unique_ptr cannot be passed into a continuation by value, as this would require copying it, which is forbidden because it violate the guarantee that only one copy of this pointer exists. We can, however, *move* obj into the continuation:
+```c++
+future<int> slow_do_something(std::unique_ptr<T> obj) {
+    using namespace std::chrono_literals;
+    return sleep(10ms).then([obj = std::move(obj)] {
+        return do_something(std::move(obj))});
+}
+```
+Here the use of `std::move()` causes obj's move-assignment is used to move the object from the outer function into the continuation. C++11's notion of move (*move semantics*) is similar to a shallow copy, followed by invalidating the source copy (so that the two copies do not co-exist, as forbidden by unique_ptr). After moving obj into the continuation, the top-level function can no longer use it (in this case it's of course ok, because we return anyway).
+
+The `[obj = ...]` capture syntax we used here is new to C++14. This is the main reason why Seastar requires C++14, and does not support older C++11 compilers.
 
 # More about chaining continuations
 We already saw chaining example in slow() above. talk about the return from then, and returning a future and chaning more thens.
