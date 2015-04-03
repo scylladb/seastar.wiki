@@ -14,7 +14,7 @@ Seastar utilizes the following concepts to achieve extreme performance:
    runs a cooperative task scheduler.  Each task is typically very lightweight --
    only running for as long as it takes to process the last I/O operation's result
    and to submit a new one.
- * **Share-nothing SMP architecture**: each cores run independently of other cores
+ * **Share-nothing SMP architecture**: each core runs independently of other cores
    in an SMP system.  Memory, data structures, and CPU time are not shared; instead,
    inter-core communication uses explicit message passing.  A seastar core is often
    termed a *shard*. [[Read more...|SMP]]
