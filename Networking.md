@@ -6,7 +6,7 @@ Seastar supports two networking stacks, both accessible through the same future-
    a TCP/IP stack provided by seastar itself.  This stack is several times faster than the ```posix```
    stack.
 
-While seastar provides a share-nothing architecture, with each core responsible for each own data structures, without locking requirements, as soon as we interact with the rest of the world this breaks down.  The host (operating system) stack is written for a shared memory architecture, and as such every operation involves locks, or at least atomic operations. Even if no lock contention occurs, cache-line ping-pongs, slow atomic read-modify-write operations, and serializations are the result.  In addition, the socket APIs enforce a data copy when crossing the kernel/user boundary.
+Seastar provides a share-nothing architecture with each core responsible for its own data structures and, thus, without locking requirements. However, as soon as we interact with the rest of the world this breaks down. The host (operating system) stack is written for a shared memory architecture, and as such every operation involves locks, or at least atomic operations. Even if no lock contention occurs, cache-line ping-pongs, slow atomic read-modify-write operations, and serializations are the result.  In addition, the socket APIs enforce a data copy when crossing the kernel/user boundary.
 
 In contrast, the native seastar stack is built for the seastar architecture:
 
