@@ -190,7 +190,7 @@ int main(int argc, char** argv) {
 
 Compiling together with this `main.cc`, the above sleep() example code becomes:
 
-```
+```c++
 #include "core/sleep.hh"
 #include <iostream>
 
