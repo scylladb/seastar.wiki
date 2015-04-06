@@ -362,7 +362,7 @@ About how useful lw_shared_ptr is for capture.
 handle SIGUSR1 pass noprint
 handle SIGALRM pass noprint
 
-# Writing asynchronous functions
+# Promise objects
 
 As we already defined above, An **asynchronous function**, also called a **promise**, is a function or object which returns a future and arranges for this future to be eventually resolved. As we already saw, an asynchronous function is usually written in terms of other asynchronous functions, for example we saw the function `slow()` which waits for the existing asynchronous function `sleep()` to complete, and then returns 3:
 
