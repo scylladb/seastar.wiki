@@ -361,3 +361,18 @@ About how useful lw_shared_ptr is for capture.
 # Debugging a Seastar program
 handle SIGUSR1 pass noprint
 handle SIGALRM pass noprint
+
+# Writing asynchronous functions
+
+As we already defined above, An **asynchronous function**, also called a **promise**, is a function or object which returns a future and arranges for this future to be eventually resolved. As we already saw, an asynchronous function is usually written in terms of other asynchronous functions, for example we saw the function `slow()` which waits for the existing asynchronous function `sleep()` to complete, and then returns 3:
+
+```c++
+future<int> slow() {
+    using namespace std::chrono_literals;
+    return sleep(100ms).then([] { return 3; });
+}
+```
+
+The most basic building block for writing asynchronous functions is a **promise object**, an object of type `promise<T>`. A `promise<T>` has a method `future<T> get_future()` to returns a future, and a method `set_value(T)`, so resolve this future. An asynchronous function can create a promise object, return its future, and the `set_value` method to be eventually called - which will finally resolve the future it returned.
+
+CONTINUE HERE.
