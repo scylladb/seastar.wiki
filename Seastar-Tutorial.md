@@ -375,4 +375,4 @@ future<int> slow() {
 
 The most basic building block for writing asynchronous functions is a **promise object**, an object of type `promise<T>`. A `promise<T>` has a method `future<T> get_future()` to returns a future, and a method `set_value(T)`, so resolve this future. An asynchronous function can create a promise object, return its future, and the `set_value` method to be eventually called - which will finally resolve the future it returned.
 
-CONTINUE HERE.
+CONTINUE HERE. write an example, e.g., something which writes a message every second, and after 10 messages, completes the future.
