@@ -7,3 +7,11 @@ Seastar httpd implementation was design as a potential micro-service or an inter
 
 A code generation that is part of the build attempts to make sure that the API definition and implementation are the same at compile time.
 
+# Code Generation
+The code generation scripts create an hh file for each json file that contains: API definitions, enums and classes.
+
+## API (Path)
+
+## enum
+
+# classes
