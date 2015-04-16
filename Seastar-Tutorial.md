@@ -345,44 +345,7 @@ Here the use of `std::move()` causes obj's move-assignment is used to move the o
 
 The `[obj = ...]` capture syntax we used here is new to C++14. This is the main reason why Seastar requires C++14, and does not support older C++11 compilers.
 
-# More about chaining continuations
-We already saw chaining example in slow() above. talk about the return from then, and returning a future and chaning more thens.
+End of part 1
+-------------
 
-# Handling exceptions
-
-# More about Seastar's event loop
-Mention the event loop (scheduler). remind that continuations on the same thread do not run in parallel, so do not need locks, atomic variables, etc (different threads shouldn't access the same data - more on that below). continuations obviously must not use blocking operations, or they block the whole thread.
-
-Talk about polling that we currently do, and how today even sleep() or waiting for incoming connections or whatever, takes 100% of all CPUs.
-
-# More about sharding
-
-# Introducing Seastar's network stack
-
-Mention that our main mode of operation is to take a L2 (Ethernet) interface (vhost or dpdk) and on top of it we built (in Seastar itself) an L3 interface (TCP/IP). Start to give examples of connect, read, write, temporary-buffer, etc.
-
-# Distributed
-
-# Shared-ptr
-
-About how useful lw_shared_ptr is for capture.
-
-# User-defined command-line options
-# Debugging a Seastar program
-handle SIGUSR1 pass noprint
-handle SIGALRM pass noprint
-
-# Promise objects
-
-As we already defined above, An **asynchronous function**, also called a **promise**, is a function or object which returns a future and arranges for this future to be eventually resolved. As we already saw, an asynchronous function is usually written in terms of other asynchronous functions, for example we saw the function `slow()` which waits for the existing asynchronous function `sleep()` to complete, and then returns 3:
-
-```c++
-future<int> slow() {
-    using namespace std::chrono_literals;
-    return sleep(100ms).then([] { return 3; });
-}
-```
-
-The most basic building block for writing promises is the **promise object**, an object of type `promise<T>`. A `promise<T>` has a method `future<T> get_future()` to returns a future, and a method `set_value(T)`, so resolve this future. An asynchronous function can create a promise object, return its future, and the `set_value` method to be eventually called - which will finally resolve the future it returned.
-
-CONTINUE HERE. write an example, e.g., something which writes a message every second, and after 10 messages, completes the future.
+More topics will be covered in [[future tutorial chapters|Seastar-Tutorial-Future]].
