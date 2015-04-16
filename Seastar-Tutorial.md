@@ -1,5 +1,4 @@
-This is a new tutorial, intended for beginners who want to learn Seastar step by step.
-Please also refer to [the original tutorial](https://github.com/cloudius-systems/seastar/wiki/Tutorial) for a different one.
+An [earlier tutorial](https://github.com/cloudius-systems/seastar/wiki/Tutorial) is also available.
 
 # Introduction
 
