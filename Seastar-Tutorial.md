@@ -2,7 +2,18 @@ This is a new tutorial, intended for beginners who want to learn Seastar step by
 Please also refer to [the original tutorial](https://github.com/cloudius-systems/seastar/wiki/Tutorial) for a different one.
 
 # Introduction
-Talk about Seastar, event-driven programming, shared-nothing, and futures and promises. Give a taste of Seastar - a very short working Seastar super-efficient http server (or something similar).
+
+Seastar is an advanced, open-source C++ framework for high-performance server applications on modern hardware. Applications using Seastar can run on Linux or OSv.  Key Seastar design features include:
+
+ * Shared-nothing design: Seastar uses a shared-nothing model that shards all requests onto individual cores.
+
+ * User-space networking: Seastar offers a choice of network stack, including conventional Linux networking for ease of development, DPDK for fast user-space networking on Linux, and native networking on OSv.
+
+ * Futures and promises: an advanced new model for concurrent applications that offers C++ programmers both high performance and the ability to create comprehensible, testable high-quality code.
+
+This tutorial is intended for developers already familiar with the C++ language, and will cover how to use Seastar to create a new application.
+
+
 # Getting started
 
 The simplest Seastar program is this:
