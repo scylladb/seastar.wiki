@@ -38,10 +38,10 @@ Building
 
 See [[Building Seastar]] and [[Running unit tests]].
 
-Writing seastar code
+Writing Seastar code
 --------------------
 
-See the [[Tutorial]] or look at the [[Sample applications]].
+To get started, see the [[Seastar Tutorial]].  More advanced examples are in the [[Sample applications]].
 
 ### Benchmark
 * [[HTTPD benchmark]]
