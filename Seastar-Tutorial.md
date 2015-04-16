@@ -348,4 +348,4 @@ The `[obj = ...]` capture syntax we used here is new to C++14. This is the main 
 End of part 1
 -------------
 
-More topics will be covered in [[future tutorial chapters|Seastar-Tutorial-Future]].
+More topics will be covered in [[future tutorial chapters|Seastar-Tutorial-Future-Topics]].
