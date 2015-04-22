@@ -5,6 +5,43 @@ We already saw chaining example in slow() in the first part of the tutorial. tal
 
 # Handling exceptions
 
+An exception thrown in a continuation, if implicitly captured by the system and stored in the future.
+A future that stores such an exception is similar to a ready future in that it can cause its continuation
+to be launched, but it does not contain a value -- only the exception.
+
+Calling ```.then()``` on such a future skips over the continuation, and transfers the exception for the input future (the object on which ```.then()``` is called) to the output future (````.then()```'s return value).
+
+This default handling parallels normal exception behavior -- if an exception is thrown in straight-line
+code, all following lines are skipped:
+
+```c++
+    line1();
+    line2(); // throws!
+    line3(); // skipped
+```
+
+is similar to
+
+```c++
+    return line1().then([] {
+        return line2(); // throws!
+    }).then([] {
+        return line3(); // skipped
+    });
+```
+
+Usually, aborting the current chain of operations and returning an exception is what's needed, but sometimes
+more fine-grained control is required.  There are several primitives for handling exceptions:
+
+ 1. ```.then_wrapped()```: instead of passing the values carried by the future into the continuation, 
+    ```.then_wrapped() passes the input future to the continuation.  The future is guaranteed to be in
+    ready state, so the continuation can examine whether it contains a value or an exception, and take
+    appropriate action.
+ 2. ```.finally()```: similar to a Java ```finally``` block, a ```.finally()``` continuation is executed
+    whether or not its input future carries an exception or not.  The result of the finally continuation
+    is its input future, so ```.finally()``` can be used to insert code in a flow that is executed
+    unconditionally, but otherwise does not alter the flow.
+
 # More about Seastar's event loop
 Mention the event loop (scheduler). remind that continuations on the same thread do not run in parallel, so do not need locks, atomic variables, etc (different threads shouldn't access the same data - more on that below). continuations obviously must not use blocking operations, or they block the whole thread.
 
