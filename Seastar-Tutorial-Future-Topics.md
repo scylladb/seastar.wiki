@@ -34,7 +34,7 @@ Usually, aborting the current chain of operations and returning an exception is 
 more fine-grained control is required.  There are several primitives for handling exceptions:
 
  1. ```.then_wrapped()```: instead of passing the values carried by the future into the continuation, 
-    ```.then_wrapped() passes the input future to the continuation.  The future is guaranteed to be in
+    ```.then_wrapped()``` passes the input future to the continuation.  The future is guaranteed to be in
     ready state, so the continuation can examine whether it contains a value or an exception, and take
     appropriate action.
  2. ```.finally()```: similar to a Java ```finally``` block, a ```.finally()``` continuation is executed
