@@ -126,3 +126,6 @@ For a usage example, you can check out reactor.cc:
 ```
 
 `scollectd::registration` is an anchor type which will ensure the counter is removed once the anchor goes out of scope. In the reactor loop case, the counters only exist in the `run()` function. In most other cases they and the anchors would be type members. 
+
+##misc
+Since UDP packets may get lost on the internet you can capture collectd locally (or on a near by server) and access it from remote using ssh tunnel: ssh  -L 8080:localhost:8080 XYZ
