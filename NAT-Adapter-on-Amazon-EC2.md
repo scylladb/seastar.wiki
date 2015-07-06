@@ -6,6 +6,7 @@
 5. Press Review and Launch
 6. Press Edit Security Group, add All traffic - All - 0 - 65535 - Custom IP: <Other EC2 instance IP> for incoming connection test
 7. Press Review and Launch, then press Launch
+
 ### Install SeaStar on EC2 instance
 ```
 sudo add-apt-repository ppa:ubuntu-toolchain-r/test
