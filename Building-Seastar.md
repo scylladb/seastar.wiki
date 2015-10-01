@@ -18,6 +18,31 @@ Then finally:
 ninja-build
 ```
 
+# Building seastar on Ubuntu 15.04
+Installing required packages:
+```
+sudo apt-get install libaio-dev ninja-build ragel libhwloc-dev libnuma-dev libpciaccess-dev libcrypto++-dev libboost-all-dev
+```
+
+Download seastar
+```
+git clone https://github.com/slick666/seastar.git
+```
+
+You then need to run the following to create the "build.ninja" file:
+```
+cd seastar
+./configure.py
+```
+Note it is enough to run this once, and you don't need to repeat it before
+every build. build.ninja includes a rule which will automatically re-run
+./configure.py if it changes.
+
+to invoke the compiler:
+```
+ninja
+```
+
 # Building seastar on Fedora 20
 
 Installing required packages:
