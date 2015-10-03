@@ -44,6 +44,7 @@ ninja
 ```
 
 Gotchas:
+
 1. In ubuntu 15.04 there are 2 different packages. ninja-build and ninja. Both the packages create binary with the same name ninja.
 But the location of the 2 binaries is different:
 package 
