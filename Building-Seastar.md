@@ -43,6 +43,19 @@ to invoke the compiler:
 ninja
 ```
 
+Gotchas:
+1. In ubuntu 15.04 there are 2 different packages. ninja-build and ninja. Both the packages create binary with the same name ninja.
+But the location of the 2 binaries is different:
+package 
+-- ninja-build creates /usr/bin/ninja
+-- ninja creates /use/sbin/ninja
+Make sure that you are invoking /usr/bin/ninja
+
+2. In case there are compilation issues, especially like ```g++: internal   
+compiler error: Killed (program cc1plus)``` try giving more memory to gcc,   
+either by limiting the amount of threads ( -j1 ) and/or allowing at least   
+4g ram to your machine 
+
 # Building seastar on Fedora 20
 
 Installing required packages:
