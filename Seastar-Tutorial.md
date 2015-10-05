@@ -26,15 +26,16 @@ int main(int argc, char** argv) {
     app_template app;
     app.run(argc, argv, [] {
             std::cout << "Hello world\n";
+            return make_ready_future<>(); 
     });
 }
 ```
 
 As we do in this example, each Seastar program must define and run, an `app_template` object. This object starts the main event loop (the Seastar *engine*) on one or more CPUs, and then runs the given function - in this case an unnamed function, a *lambda* - once.
 
-When the function returns, or the future returned by it resolves (if it returns a `future<>`), seastar will shut down and `app.run()` will promptly return.
+When the future returned by it resolves the app will shut down, stopping event loops on all cpus, and `app.run()` will return.
 
-In a more typical Seastar program, the application will wish the event loop to remain alive, and process incoming packets (for example), until explicitly exited. In this case `app.run_deprecated()` should be used. It differs from `run()` in that the event loops are left running even when the callback returns. To shut the application down `engine_exit()` needs to be called explicitly, which will exit all event loops on all cpus, causing `app.run_deprecated()` to return. It should be used instead of the regular C `exit()`, to allow for proper cleanups when necessary (we'll discuss these cleanups later).
+There's also `app.run_deprecated()` variant, still in use by some code, which differs from `run()` in that the application doesn't exit when the callback returns, but it has to be explicitly stopped by calling `engine_exit()`. It should be used instead of the regular C `exit()`, to allow for proper cleanups when necessary (we'll discuss these cleanups later).
 
 To compile this program, first make sure you have downloaded and built Seastar (see instructions in  [[Building Seastar|Building-Seastar]]). Below we'll use the symbol `$SEASTAR` to refer to the directory where Seastar was built (Seastar doesn't yet have a "make install" feature).
 
@@ -65,6 +66,7 @@ int main(int argc, char** argv) {
     app_template app;
     app.run(argc, argv, [] {
             std::cout << smp::count << "\n";
+            return make_ready_future<>();
     });
 }
 ```
@@ -106,6 +108,7 @@ int main(int argc, char** argv) {
     try {
         app.run(argc, argv, [] {
             std::cout << smp::count << "\n";
+            return make_ready_future<>();
         });
     } catch(std::runtime_error &e) {
         std::cerr << "Couldn't start application: " << e.what() << "\n";
