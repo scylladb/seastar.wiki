@@ -26,14 +26,15 @@ int main(int argc, char** argv) {
     app_template app;
     app.run(argc, argv, [] {
             std::cout << "Hello world\n";
-            engine_exit();
     });
 }
 ```
 
 As we do in this example, each Seastar program must define and run, an `app_template` object. This object starts the main event loop (the Seastar *engine*) on one or more CPUs, and then runs the given function - in this case an unnamed function, a *lambda* - once.
 
-The `engine_exit()` call is necessary in this example. Otherwise, the the event loops continue indefinitely, and the program will hang after printing the "Hello world" message. In a more typical Seastar program, the application will indeed wish the event loop remains alive, and process incoming packets (for example), until explicitly exited. `engine_exit()` exits all event loops on all cpus, causing `app.run` to return. It should be used instead of the regular C `exit()`, to allow for proper cleanups when necessary (we'll discuss these cleanups later).
+When the function returns, or the future returned by it resolves (if it returns a `future<>`), seastar will shut down and `app.run()` will promptly return.
+
+In a more typical Seastar program, the application will wish the event loop to remain alive, and process incoming packets (for example), until explicitly exited. In this case `app.run_deprecated()` should be used. It differs from `run()` in that the event loops are left running even when the callback returns. To shut the application down `engine_exit()` needs to be called explicitly, which will exit all event loops on all cpus, causing `app.run_deprecated()` to return. It should be used instead of the regular C `exit()`, to allow for proper cleanups when necessary (we'll discuss these cleanups later).
 
 To compile this program, first make sure you have downloaded and built Seastar (see instructions in  [[Building Seastar|Building-Seastar]]). Below we'll use the symbol `$SEASTAR` to refer to the directory where Seastar was built (Seastar doesn't yet have a "make install" feature).
 
@@ -64,7 +65,6 @@ int main(int argc, char** argv) {
     app_template app;
     app.run(argc, argv, [] {
             std::cout << smp::count << "\n";
-            engine_exit();
     });
 }
 ```
@@ -106,7 +106,6 @@ int main(int argc, char** argv) {
     try {
         app.run(argc, argv, [] {
             std::cout << smp::count << "\n";
-            engine_exit();
         });
     } catch(std::runtime_error &e) {
         std::cerr << "Couldn't start application: " << e.what() << "\n";
@@ -167,9 +166,8 @@ int main(int argc, char** argv) {
     app.run(argc, argv, [] {
         std::cout << "Sleeping... " << std::flush;
         using namespace std::chrono_literals;
-        sleep(1s).then([] {
+        return sleep(1s).then([] {
             std::cout << "Done.\n";
-            engine_exit();
         });
     });
 }
@@ -177,14 +175,14 @@ int main(int argc, char** argv) {
 
 In this example we see us getting a `sleep(1s)` future, and attaching to it a continuation which prints a message and exits. The future will become available after 1 second has passed, at which point the continuation is executed. Running this program, we indeed see the message "Sleeping..." immediately, and one second later the message "Done." appears and the program exits.
 
-To avoid repeating the boilerplate "app_engine" part in every code example in this tutorial, let's create a simple main() with which we will compile the following examples. This main just calls the function `void f()`, and does the appropriate exception handling:
+To avoid repeating the boilerplate "app_engine" part in every code example in this tutorial, let's create a simple main() with which we will compile the following examples. This main just calls the function `future<> f()`, and does the appropriate exception handling:
 
 ```c++
 #include "core/app-template.hh"
 #include <iostream>
 #include <stdexcept>
 
-extern void f();
+extern future<> f();
 
 int main(int argc, char** argv) {
     app_template app;
@@ -204,12 +202,11 @@ Compiling together with this `main.cc`, the above sleep() example code becomes:
 #include "core/sleep.hh"
 #include <iostream>
 
-void f() {
+future<> f() {
     std::cout << "Sleeping... " << std::flush;
     using namespace std::chrono_literals;
-    sleep(1s).then([] {
+    return sleep(1s).then([] {
         std::cout << "Done.\n";
-        engine_exit();
     });
 }
 ```
@@ -220,16 +217,16 @@ So far, this example was not very interesting - there is no parallelism, and the
 #include "core/sleep.hh"
 #include <iostream>
 
-void f() {
+future<> f() {
     std::cout << "Sleeping... " << std::flush;
     using namespace std::chrono_literals;
     sleep(200ms).then([] { std::cout << "200ms " << std::flush; });
     sleep(100ms).then([] { std::cout << "100ms " << std::flush; });
-    sleep(1s).then([] { std::cout << "Done.\n"; engine_exit(); });
+    return sleep(1s).then([] { std::cout << "Done.\n"; });
 }
 ```
 
-Each `sleep()` and `then()` call returns immediately: `sleep()` just starts the requested timer, and `then()` sets up the function to call when the timer expires. So all three lines happen immediately and f returns. Only then, the event loop starts to wait for the three outstanding futures to become ready, and when each one becomes ready, the continuation attached to it is run. The output of the above program is of course:
+Each `sleep()` and `then()` call returns immediately: `sleep()` just starts the requested timer, and `then()` sets up the function to call when the timer expires. So all three lines happen immediately and f returns. Only then, the event loop starts to wait for the three outstanding futures to become ready, and when each one becomes ready, the continuation attached to it is run. When the future returned by f becomes ready, the whole application exits. The output of the above program is of course:
 ```
 $ ./a.out
 Sleeping... 100ms 200ms Done.
@@ -246,10 +243,9 @@ future<int> slow() {
     return sleep(100ms).then([] { return 3; });
 }
 
-void f() {
-    slow().then([] (int val) {
+future<> f() {
+    return slow().then([] (int val) {
         std::cout << "Got " << val << "\n";
-        engine_exit();
     });
 }
 ```
@@ -273,10 +269,9 @@ future<int> fast() {
     return make_ready_future<int>(3);
 }
 
-void f() {
-    fast().then([] (int val) {
+future<> f() {
+    return fast().then([] (int val) {
         std::cout << "Got " << val << "\n";
-        engine_exit();
     });
 }
 ```
@@ -294,10 +289,9 @@ future<int> incr(int i) {
     return sleep(10ms).then([i] { return i + 1; });
 }
 
-void f() {
-    incr(3).then([] (int val) {
+future<> f() {
+    return incr(3).then([] (int val) {
         std::cout << "Got " << val << "\n";
-        engine_exit();
     });
 }
 ```
