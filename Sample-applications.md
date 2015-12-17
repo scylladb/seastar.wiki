@@ -1,7 +1,7 @@
 Seastar comes with a few sample applications:
 
   * [httpd](https://github.com/cloudius-systems/seastar/tree/master/apps/httpd): a simple HTTP 1.1
-    server capable of 7 serving million requests per second on a two-socket Xeon server
+    server capable of serving 7 million requests per second on a two-socket Xeon server
   * [seawreck](https://github.com/cloudius-systems/seastar/tree/master/apps/seawreck): an HTTP
     loader application, similar to [wrk](https://github.com/wg/wrk); useful for loading ```httpd```
     since ```wrk``` is limited by the host networking stack
