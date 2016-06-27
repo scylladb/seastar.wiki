@@ -1,3 +1,24 @@
+# Building seastar on Fedora 24
+
+Installing required packages:
+```
+yum install gcc-c++ libaio-devel ninja-build ragel hwloc-devel numactl-devel libpciaccess-devel cryptopp-devel \
+gnutls-c++ gnutls-devel boost-devel lksctp-tools-devel xen-devel libasan libubsan libxml2-devel xfsprogs-devel
+```
+You then need to run the following to create the "build.ninja" file:
+```
+./configure.py
+```
+Note it is enough to run this once, and you don't need to repeat it before
+every build. build.ninja includes a rule which will automatically re-run
+./configure.py if it changes.
+
+Then finally:
+```
+ninja-build
+```
+
+
 # Building seastar on Fedora 21
 
 Installing required packages:
@@ -9,10 +30,6 @@ You then need to run the following to create the "build.ninja" file:
 ```
 ./configure.py
 ```
-Note it is enough to run this once, and you don't need to repeat it before
-every build. build.ninja includes a rule which will automatically re-run
-./configure.py if it changes.
-
 Then finally:
 ```
 ninja-build
