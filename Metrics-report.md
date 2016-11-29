@@ -29,7 +29,7 @@ void A::setup_metrics() {
 namespace sm = seastar::metrics;
   _metrics = sm::create_metric_groups();
   _metrics->add_group("AGroup", {
-       sm::make_gauge("bytes", "used", x,      
+       sm::make_gauge(sm::known_measurement::bytes, "used", x,      
    sm::description("bytes used by the x parameter"))
   });
 }
@@ -77,3 +77,8 @@ _metrics->add_group("cache", {
        sm::make_gauge(sm::known_measurement::bytes, "used", [this] { return _region.occupancy().used_space(); },  sm::description("bytes used by chache"))
 });
 ```
+#### Things to notice
+* A group of metrics is define in an initilization list passed to the add_group method
+* You can call add_group multiple times, even with the same group name
+* The metrics are created with make_gauge, make_derive, etc'
+* When possible, pick a known measurement from the known_measurement enum.
