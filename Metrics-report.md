@@ -1,0 +1,68 @@
+## The metrics layer
+Seastar has a metrics layer, which allows registering different kinds of metrics and export them in one of a few reporting API (Collectd, Prometheus or RESTFull).
+
+## Registering metrics
+To reduce the compilation overhead the definition are split between the header and source files of the measured class.
+
+For this example, assume that class `A` has some members x we want to meter.
+
+#### under `A` header file 
+
+```
+#include "core/metrics_registration.hh"
+
+class A {
+   seastar::metrics::metric_groups _metrics;
+   int x;
+   void setup_metrics();
+   A() {
+      setup_metrics();
+   }
+}
+```
+
+#### Under `A` source file
+```
+#include <seastar/core/metrics.hh>
+
+void A::setup_metrics() {
+namespace sm = seastar::metrics;
+  _metrics = sm::create_metric_groups();
+  _metrics->add_group("AGroup", {
+       sm::make_gauge("bytes", "used", x,      
+   sm::description("bytes used by the x parameter"))
+  });
+}
+
+```
+## How to move from collect to metrics
+
+
+
+replace the _collectd_registration member with:
+
+seastar::metrics::metric_groups _metrics;
+
+remove all collectd related code from the header file.
+In the source file row_cache.cc include:
+#include <seastar/core/metrics.hh>
+
+In setup_collectd (can be re-name to set_metrics) do the following:
+
+Instead of:
+
+  _collectd_registrations = std::make_unique<scollectd::registrations>(scollectd::registrations({
+        scollectd::add_polled_metric(scollectd::type_instance_id("cache"
+                , scollectd::per_cpu_plugin_instance
+                , "bytes", "used")
+                , scollectd::make_typed(scollectd::data_type::GAUGE, [this] { return _region.occupancy().used_space(); })
+        )
+
+You would use something like:
+
+namespace sm = seastar::metrics;
+_metrics = sm::create_metric_groups();
+
+_metrics->add_group("cache", {
+       sm::make_gauge("bytes", "used", [this] { return _region.occupancy().used_space(); },  sm::description("bytes used by chache"))
+});
