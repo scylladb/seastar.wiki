@@ -36,33 +36,44 @@ namespace sm = seastar::metrics;
 
 ```
 ## How to move from collect to metrics
+Collectd used to be the way to register metrics. With the introduction of the metrics layer, the preferred way for registration is with the metrics layer.
 
+This describes what need to be done to move a code that was meter using the collectd, to use the metrics layer.
+
+By the end of the transition there should be no dependencies to collectd.
+
+### Changes in the header file
+Add `#include "core/metrics_registration.hh"` and 
+remove any collect includes.
 
 
 replace the _collectd_registration member with:
 
 seastar::metrics::metric_groups _metrics;
 
-remove all collectd related code from the header file.
-In the source file row_cache.cc include:
-#include <seastar/core/metrics.hh>
+Add (or rename setup_collectd to setup_metrics)
 
-In setup_collectd (can be re-name to set_metrics) do the following:
+remove all collectd related code from the header file.
+### Changes in the source file
+add `#include <seastar/core/metrics.hh>`
+
+In setup_metrics (Which used to be setup_collectd) do the following:
 
 Instead of:
-
+```
   _collectd_registrations = std::make_unique<scollectd::registrations>(scollectd::registrations({
         scollectd::add_polled_metric(scollectd::type_instance_id("cache"
                 , scollectd::per_cpu_plugin_instance
                 , "bytes", "used")
                 , scollectd::make_typed(scollectd::data_type::GAUGE, [this] { return _region.occupancy().used_space(); })
         )
-
+```
 You would use something like:
-
+```
 namespace sm = seastar::metrics;
 _metrics = sm::create_metric_groups();
 
 _metrics->add_group("cache", {
-       sm::make_gauge("bytes", "used", [this] { return _region.occupancy().used_space(); },  sm::description("bytes used by chache"))
+       sm::make_gauge(sm::known_measurement::bytes, "used", [this] { return _region.occupancy().used_space(); },  sm::description("bytes used by chache"))
 });
+```
