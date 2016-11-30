@@ -41,7 +41,7 @@ namespace sm = seastar::metrics;
 Bottom line, if your metric is integer by its nature use derived. If it can be floating point use gauge.
 When in doubt, use gauge.
 
-** Note: derived are signed 64 bit integer, its probably big enough to anything that is countable**
+**Note: derived are signed 64 bit integer, its probably big enough to anything that is countable.**
 
 ## How to move from collect to metrics
 Collectd used to be the way to register metrics. With the introduction of the metrics layer, the preferred way for registration is with the metrics layer.
