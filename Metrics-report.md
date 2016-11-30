@@ -35,6 +35,14 @@ namespace sm = seastar::metrics;
 }
 
 ```
+
+## Picking the right metric type
+[Data types](https://collectd.org/wiki/index.php/Data_source) are explained here.
+Bottom line, if your metric is integer by its nature use derived. If it can be floating point use gauge.
+When in doubt, use gauge.
+
+** Note: derived are signed 64 bit integer, its probably big enough to anything that is countable**
+
 ## How to move from collect to metrics
 Collectd used to be the way to register metrics. With the introduction of the metrics layer, the preferred way for registration is with the metrics layer.
 
