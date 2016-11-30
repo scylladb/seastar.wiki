@@ -43,6 +43,9 @@ When in doubt, use gauge.
 
 **Note: derived are signed 64 bit integer, its probably big enough to anything that is countable.**
 
+## Checking your metrics
+Run a [Prometheus](http://prometheus.io) server and search for your metrics. Metrics names are prefixed with `seastar_` and the group name.
+
 ## How to move from collect to metrics
 Collectd used to be the way to register metrics. With the introduction of the metrics layer, the preferred way for registration is with the metrics layer.
 
