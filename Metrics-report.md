@@ -27,9 +27,8 @@ class A {
 
 void A::setup_metrics() {
 namespace sm = seastar::metrics;
-  _metrics = sm::create_metric_groups();
-  _metrics->add_group("AGroup", {
-       sm::make_gauge("bytes", "used", x,      
+  _metrics.add_group("AGroup", {
+       sm::make_gauge("used_bytes", x,      
    sm::description("bytes used by the x parameter"))
   });
 }
@@ -38,7 +37,8 @@ namespace sm = seastar::metrics;
 
 ## Picking the right metric type
 [Data types](https://collectd.org/wiki/index.php/Data_source) are explained here.
-Bottom line, if your metric is integer by its nature use derived. If it can be floating point use gauge.
+The way Collectd works, counters and derive metrics will be derived, so for things that the derivation is interesting
+ (like with total number of bytes, where the byte rates is what we are looking) use derived. If you care about the value (like messages in a queue) use gauge.
 When in doubt, use gauge.
 
 **Note: derived are signed 64 bit integer, its probably big enough to anything that is countable.**
@@ -82,9 +82,8 @@ Instead of:
 You would use something like:
 ```
 namespace sm = seastar::metrics;
-_metrics = sm::create_metric_groups();
 
-_metrics->add_group("cache", {
+_metrics.add_group("cache", {
        sm::make_gauge("bytes", "used", [this] { return _region.occupancy().used_space(); },  sm::description("bytes used by chache"))
 });
 ```
