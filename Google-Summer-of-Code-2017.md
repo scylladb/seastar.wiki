@@ -2,7 +2,7 @@ This page contains project ideas for Google Summer of Code 2017! ...
 
 ## Ideas
 
-### Idea
+### Idea #1
 
 Description goes here
 
