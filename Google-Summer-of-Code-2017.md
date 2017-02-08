@@ -37,17 +37,6 @@ Description goes here
 **Mentor**: your name here
 
 
-## Create a basic, non-POSIX, fully asynchronous filesystem aware of Seastar's shared-nothing design
-
-TODO: Sketch a design here, and point student to relevant sources, and how to get started.
-
-**Difficulty**: Easy/Medium/Hard
-
-**Required skills:** C++, asynchronous I/O, file system design and implementation
-
-**Mentor**: Raphael S. Carvalho
-
-
 ## Improve native TCP/IP stack's congestion control
 
 Description goes here
