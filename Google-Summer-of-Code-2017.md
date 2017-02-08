@@ -58,7 +58,7 @@ So instead of evicting items altogether, we should persist most of item's data a
 
 https://groups.google.com/d/msg/seastar-dev/CR0zMBQMjIA/0CyOxVNwK2gJ can be used as a reference. It contains work from Paweł Dziepak towards this goal but it still doesn't add support to disk storage.
 
-**Difficulty**: Medium
+**Difficulty**: Hard
 
 **Required skills**: C++, data structures, asynchronous I/O, event-driven programming
 
