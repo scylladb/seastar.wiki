@@ -58,7 +58,7 @@ So instead of evicting items altogether, we should persist most of item's data a
 
 **Difficulty**: Medium
 
-**Required skills: C++, data structures, asynchronous I/O, event-driven programming
+**Required skills**: C++, data structures, asynchronous I/O, event-driven programming
 
 **Mentor**: your name here
 
