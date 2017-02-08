@@ -13,6 +13,8 @@ Seastar is an open-source C++ framework for writing high-performance server appl
 - If you have any question, feel free to send an e-mail to [seastar's mailing list](https://groups.google.com/forum/?hl=en#!forum/seastar-dev) or contact the mentors directly.
 - Please also refer to [FAQ](http://www.seastar-project.org/faq/) available in the project's [official website](http://www.seastar-project.org/).
 
+If you're interested in knowing more about Seastar, gather details about other potential ideas or make a proposal based on these ideas, please send an e-mail to seastar-dev@googlegroups.com. We would be happy to help.
+
 # Ideas
 
 ## Add support to HTTP/2 protocol
