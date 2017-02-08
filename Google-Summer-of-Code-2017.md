@@ -17,7 +17,7 @@ Seastar is an open-source C++ framework for writing high-performance server appl
 
 ## Add support to HTTP/2 protocol
 
-HTTP/2 protocol will go very nicely with Seastar because it supports multiple asynchronous requests over a single TCP connection, unlike HTTP/1.1 which requires the server to send its responses in the same order that requests were received (a problem also known as HOL blocking). So HTTP/2 support will make Seastar applications relying on HTTP protocol for its services to deliver a much better performance.
+HTTP/2 protocol will go very nicely with Seastar because it supports multiple asynchronous requests over a single TCP connection, unlike HTTP/1.1 which requires the server to send its responses in the same order that requests were received (a problem also known as HOL blocking). So HTTP/2 support will allow Seastar applications relying on HTTP protocol for its services to deliver a much better performance.
 
 Seastar's HTTP module can be found here: https://github.com/scylladb/seastar/tree/master/http, and the HTTPd server/client can be found here: https://github.com/scylladb/seastar/tree/master/apps/httpd.
 
