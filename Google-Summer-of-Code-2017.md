@@ -11,7 +11,7 @@ Seastar is an open-source C++ framework for writing high-performance server appl
 - Seastar's API can be referenced at: http://docs.seastar-project.org
 - [This tutorial](http://docs.seastar-project.org/master/md_doc_tutorial.html) contains very useful information for understanding better the primitives provided by the framework, its programming model, how to efficiently debug a Seastar program, and so on.
 - If you have any question, feel free to send an e-mail to [seastar's mailing list](https://groups.google.com/forum/?hl=en#!forum/seastar-dev) or contact the mentors directly.
-- Please also refer to [FAQ](http://www.seastar-project.org/faq/) available in the project's official website.
+- Please also refer to [FAQ](http://www.seastar-project.org/faq/) available in the project's [official website](http://www.seastar-project.org/).
 
 # Ideas
 
@@ -37,7 +37,7 @@ Description goes here
 **Mentor**: your name here
 
 
-## Create a basic, fully asynchronous filesystem that's aware of Seastar's shared-nothing design
+## Create a basic, fully asynchronous filesystem that works with Seastar's shared-nothing design
 
 TODO: Sketch a design here, and point student to relevant sources, and how to get started.
 
