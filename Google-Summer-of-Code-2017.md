@@ -6,7 +6,7 @@ Seastar is an open-source C++ framework for writing high-performance server appl
 
 [ScyllaDB](https://scylladb.com), a high-performance NoSQL database compatible with Apache Cassandra, and [Pedis](https://github.com/fastio/pedis), a faster drop-in replacement for Redis, are good examples of applications benefiting from functionality provided by Seastar.
 
-## Information for students
+## Information for applicants
 
 - Seastar's API can be referenced at: http://docs.seastar-project.org
 - [This tutorial](http://docs.seastar-project.org/master/md_doc_tutorial.html) contains very useful information for understanding better the primitives provided by the framework, its programming model, how to efficiently debug a Seastar program, and so on.
@@ -48,13 +48,17 @@ Description goes here
 **Mentor**: your name here
 
 
-## Extend built-in memcached to provide disk persistence
+## Extend Seastar's memcached to provide disk persistence
 
-Description goes here
+Modern storage devices makes it interesting for Seastar's memcached to persist data. Basically, we want to start persisting least-frequently-used data to disk when memory starts filling up.
 
-**Difficulty**: Easy/Medium/Hard
+Currently, a LRU list is used to keep track of recency of items (https://github.com/scylladb/seastar/blob/master/apps/memcached/memcache.cc#L373), and slab allocator is used to actually store items (https://github.com/scylladb/seastar/blob/master/core/slab.hh). So when there's memory pressure, slab will call back into memcached to evict items.
 
-**Required skills:** 
+So instead of evicting items altogether, we should persist most of item's data and metadata to disk and only keeps in memory metadata to locate an item in disk and bring it back into memory. It's important that the on-disk format is fragmentation-proof, so a log-structured format (https://en.wikipedia.org/wiki/Log-structured_file_system) seems to be the most interesting approach. It's basically about sequentially writing data into a fixed-length log, and persisting that same log to disk when it fills up. Eventually, on-disk logs can be compacted together so as to reduce fragmentation.
+
+**Difficulty**: Hard
+
+**Required skills: C++, data structures, asynchronous I/O, event-driven programming
 
 **Mentor**: your name here
 
