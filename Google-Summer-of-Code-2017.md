@@ -36,7 +36,7 @@ Seastar provides its own I/O scheduler to prevent one component of the system fr
 
 The goal is to allow that a Seastar application can work with multiples disks, each of them having its own filesystem mounted at different directories. I/O scheduler was designed to work on behalf of a single disk, so support for multiple disks can be introduced by creating one instance of I/O scheduler for each disk available. If you read the article part 2, you'll know that I/O scheduler has parameters, e.g. -max-io-requests, to teach it about the limits of the disk (for example, how many requests can it handle in parallel?), so if there's more than one I/O scheduler, user should be able to specify the parameters for each existing one. It's also essential that I/O priority class system is extended to allow a specific priority class to be assigned to a particular I/O scheduler.
 
-The tool iotune, also explained in article part 2, should be extended to work with multiple disks (accept multiple directories). For multiple disk support, iotune should generate the values for each disk, which would then be forwarded to the corresponding I/O schedulers.
+The tool iotune, also explained in article part 2, should be extended to work with multiple disks (accept multiple directories), which is about generating the I/O scheduler parameter values for each disk.
 
 Relevant sources:
 - iotune: https://github.com/scylladb/seastar/blob/master/apps/iotune/iotune.cc
