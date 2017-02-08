@@ -50,13 +50,13 @@ Description goes here
 
 ## Extend Seastar's memcached to provide disk persistence
 
-Modern storage devices makes it interesting for Seastar's memcached to persist data. Basically, we want to start persisting least-frequently-used data to disk when memory starts filling up.
+Modern storage devices makes it interesting for [Seastar's memcached](http://www.seastar-project.org/memcached/) to persist data. Basically, we want to start persisting least-frequently-used data to disk when memory starts filling up.
 
 Currently, a LRU list is used to keep track of recency of items (https://github.com/scylladb/seastar/blob/master/apps/memcached/memcache.cc#L373), and slab allocator is used to actually store items (https://github.com/scylladb/seastar/blob/master/core/slab.hh). So when there's memory pressure, slab will call back into memcached to evict items.
 
 So instead of evicting items altogether, we should persist most of item's data and metadata to disk and only keeps in memory metadata to locate an item in disk and bring it back into memory. It's important that the on-disk format is fragmentation-proof, so a log-structured format (https://en.wikipedia.org/wiki/Log-structured_file_system) seems to be the most interesting approach. It's basically about sequentially writing data into a fixed-length log, and persisting that same log to disk when it fills up. Eventually, on-disk logs can be compacted together so as to reduce fragmentation.
 
-**Difficulty**: Hard
+**Difficulty**: Medium
 
 **Required skills: C++, data structures, asynchronous I/O, event-driven programming
 
