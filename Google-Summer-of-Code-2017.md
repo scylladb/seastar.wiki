@@ -50,7 +50,7 @@ Description goes here
 
 ## Extend Seastar's memcached to provide disk persistence
 
-Modern storage devices makes it interesting for [Seastar's memcached](http://www.seastar-project.org/memcached/) to persist data. Basically, we want to start persisting least-frequently-used data to disk when memory starts filling up.
+Modern storage devices make it interesting for [Seastar's memcached](http://www.seastar-project.org/memcached/) to persist data. Basically, we want to start persisting least-frequently-used data to disk when memory starts filling up. Important to mention that persistence should be made optional (disabled by default) to not affect users that aren't interested in using it.
 
 Currently, a LRU list is used to keep track of recency of items (https://github.com/scylladb/seastar/blob/master/apps/memcached/memcache.cc#L373), and slab allocator is used to actually store items (https://github.com/scylladb/seastar/blob/master/core/slab.hh). So when there's memory pressure, slab will call back into memcached to evict items.
 
