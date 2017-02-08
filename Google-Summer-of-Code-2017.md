@@ -45,6 +45,7 @@ Relevant sources:
 **Difficulty**: Medium
 
 **Required skills:** C++
+
 **Mentor**: Glauber Costa
 
 
