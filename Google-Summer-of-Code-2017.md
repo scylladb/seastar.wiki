@@ -30,24 +30,28 @@ HTTP/2 specification: https://tools.ietf.org/html/rfc7540
 **Mentor**: your name here
 
 
-## Extend native I/O scheduler to support multiple disks
+## Extend native userspace I/O scheduler to support multiple disks
 
-Description goes here
+Seastar provides its own I/O scheduler to prevent one component of the system from starting another. Glauber Costa (a.k.a. glommer), the creator of this feature, wrote two articles about it, which can be found [here (part 1)](http://www.scylladb.com/2016/04/14/io-scheduler-1/) and [here (part 2)](http://www.scylladb.com/2016/04/29/io-scheduler-2/).
 
-**Difficulty**: Easy/Medium/Hard
+TODO: add more details
 
-**Required skills:** 
+**Difficulty**: Medium
 
-**Mentor**: your name here
+**Required skills:** C++, I/O scheduler
+
+**Mentor**: Glauber Costa
 
 
 ## Improve native TCP/IP stack's congestion control
 
-Description goes here
+Improve behavior in congested environments (the Internet).
+
+TODO: add more details about it.
 
 **Difficulty**: Easy/Medium/Hard
 
-**Required skills:** 
+**Required skills:** C++, TCP/IP protocol
 
 **Mentor**: your name here
 
@@ -66,5 +70,5 @@ https://groups.google.com/d/msg/seastar-dev/CR0zMBQMjIA/0CyOxVNwK2gJ can be used
 
 **Required skills**: C++, data structures, asynchronous I/O, event-driven programming
 
-**Mentor**: your name here
+**Mentor**: Raphael S. Carvalho
 
