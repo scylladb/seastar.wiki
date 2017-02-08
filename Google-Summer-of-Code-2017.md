@@ -44,8 +44,7 @@ Relevant sources:
 
 **Difficulty**: Medium
 
-**Required skills:** C++, I/O scheduler
-
+**Required skills:** C++
 **Mentor**: Glauber Costa
 
 
