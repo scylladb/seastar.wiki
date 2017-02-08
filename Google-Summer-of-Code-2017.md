@@ -37,7 +37,7 @@ Description goes here
 **Mentor**: your name here
 
 
-## Create a basic, fully asynchronous filesystem that's aware of Seastar's shared-nothing design
+## Create a basic, non-POSIX, fully asynchronous filesystem aware of Seastar's shared-nothing design
 
 TODO: Sketch a design here, and point student to relevant sources, and how to get started.
 
