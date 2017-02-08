@@ -26,7 +26,7 @@ Description goes here
 **Mentor**: your name here
 
 
-## Extend I/O scheduler to support multiple disks
+## Extend native I/O scheduler to support multiple disks
 
 Description goes here
 
@@ -43,7 +43,7 @@ TODO: Sketch a design here, and point student to relevant sources, and how to ge
 
 **Difficulty**: Easy/Medium/Hard
 
-**Required skills:** C++, shared-nothing arch, asynchronous I/O, file system design and implementation
+**Required skills:** C++, asynchronous I/O, file system design and implementation
 
 **Mentor**: Raphael S. Carvalho
 
