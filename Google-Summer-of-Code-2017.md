@@ -27,7 +27,7 @@ HTTP/2 specification: https://tools.ietf.org/html/rfc7540
 
 **Difficulty**: Hard
 
-**Required skills:** C++, HTTP/2 protocol, networking, asynchronous I/O
+**Required skills:** C++, HTTP/2 protocol, asynchronous I/O
 
 **Mentor**: your name here
 
