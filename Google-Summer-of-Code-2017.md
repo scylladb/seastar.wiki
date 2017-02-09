@@ -21,7 +21,7 @@ If you're interested in knowing more about Seastar, gather details about other p
 
 HTTP/2 protocol will go very nicely with Seastar because it supports multiple asynchronous requests over a single TCP connection, unlike HTTP/1.1 which requires the server to send its responses in the same order that requests were received (a problem also known as HOL blocking). So HTTP/2 support will allow Seastar applications relying on HTTP protocol for its services to deliver a much better performance.
 
-Seastar's HTTP module can be found here: https://github.com/scylladb/seastar/tree/master/http, and the HTTPd server/client can be found here: https://github.com/scylladb/seastar/tree/master/apps/httpd.
+Seastar's HTTP module can be found here: https://github.com/scylladb/seastar/tree/master/http, and the HTTP server can be found here: https://github.com/scylladb/seastar/tree/master/apps/httpd. Please make sure you add test cases to https://github.com/scylladb/seastar/blob/master/tests/httpd.cc
 
 HTTP/2 specification: https://tools.ietf.org/html/rfc7540
 
