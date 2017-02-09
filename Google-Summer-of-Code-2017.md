@@ -61,6 +61,14 @@ the standard but pretty old RFC5681[3] and RFC6582[4]. BBR is merged into
 Linux kernel since 4.9. Implementing BBR in Seastar will bring the modern
 congestion control algorithms to Seastar.
 
+[1] http://queue.acm.org/detail.cfm?id=3022184
+
+[2] https://github.com/google/bbr
+
+[3] https://tools.ietf.org/html/rfc5681
+
+[4] https://tools.ietf.org/html/rfc6582
+
 **Difficulty**: Hard
 
 **Required skills:** C++, TCP/IP protocol
