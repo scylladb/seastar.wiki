@@ -55,13 +55,17 @@ Relevant sources:
 
 Improve behavior in congested environments (the Internet).
 
-TODO: add more details about it.
+BBR: Congestion-Based Congestion Control [1][2] is a new TCP congestion
+control created by Google. Currently, congestion control in Seastar follows
+the standard but pretty old RFC5681[3] and RFC6582[4]. BBR is merged into
+Linux kernel since 4.9. Implementing BBR in Seastar will bring the modern
+congestion control algorithms to Seastar.
 
-**Difficulty**: Easy/Medium/Hard
+**Difficulty**: Hard
 
 **Required skills:** C++, TCP/IP protocol
 
-**Mentor**: your name here
+**Mentor**: Asias He
 
 
 ## Extend Seastar's memcached to provide disk persistence
@@ -79,4 +83,3 @@ https://groups.google.com/d/msg/seastar-dev/CR0zMBQMjIA/0CyOxVNwK2gJ can be used
 **Required skills**: C++, data structures, asynchronous I/O, event-driven programming
 
 **Mentor**: Raphael S. Carvalho
-
