@@ -76,6 +76,31 @@ congestion control algorithms to Seastar.
 **Mentor**: Asias He
 
 
+## Implement a basic, userspace, non-posix, asynchronous filesystem for Seastar 
+
+Not all Linux filesystems seriously support asynchronous I/O. Under certain scenarios, they can cause the thread to block waiting for I/O, and that's not acceptable for an application that uses a thread-per-core design. XFS has proven to provide the best support for AIO so far.
+
+So Seastar needs a filesystem that is fully asynchronous, and that's also aware of its [shared-nothing design](http://www.seastar-project.org/shared-nothing/). That means, the on-disk format needs to take into account that each shard (Seastar terminology for core) will have data that only belongs to itself, but very occasionally, two shards may share the same data.
+The good news is that there's no need for POSIX compliance. Seastar filesystem only needs to provide a notion of files (includes the ability to retrieve file info), and provide an asynchronous API for its users.
+
+During the development:
+- loopback device can be used as the block device for development purposes, because the student isn't expected to have an available block device around. In the future, we expect to bypass Linux by using SPDK, in which we'll have direct access to a NVMe drive.
+- Take a look at [file API](http://docs.seastar-project.org/master/classfile.html) as it provides the asynchronous API for communicating with the block device. Linux page cache is bypassed by using O_DIRECT flag.
+
+Getting started:
+Please take a look at https://github.com/scylladb/seastar/blob/master/core/file-impl.hh to know how you could possibly implement the new file system by extending file_impl.
+
+    class native_file_impl : public file_impl {
+         // FIXME: implement
+    };
+
+**Difficulty**: Hard
+
+**Required skills**: C++, file system design and implementation, AIO, modern storage devices (like SSD and NVMe)
+
+**Mentor**: Raphael S. Carvalho
+
+
 ## Extend Seastar's memcached to provide disk persistence
 
 Modern storage devices make it interesting for [Seastar's memcached](http://www.seastar-project.org/memcached/) to persist data. Basically, we want to start persisting least-frequently-used data to disk when memory starts filling up. Important to mention that persistence should be made optional (disabled by default) to not affect users that aren't interested in using it.
@@ -89,19 +114,5 @@ https://groups.google.com/d/msg/seastar-dev/CR0zMBQMjIA/0CyOxVNwK2gJ can be used
 **Difficulty**: Hard
 
 **Required skills**: C++, data structures, asynchronous I/O, event-driven programming
-
-**Mentor**: Raphael S. Carvalho
-
-
-## Implement a basic, userspace, non-posix, asynchronous filesystem for Seastar 
-
-Not all Linux filesystems seriously support asynchronous I/O. Under certain scenarios, they can cause the thread to block waiting for I/O, and that's not acceptable for an application that uses a thread-per-core design. XFS has proven to provide the best support for AIO so far.
-
-So Seastar needs a filesystem that is fully asynchronous, and that's also aware of its [shared-nothing design](http://www.seastar-project.org/shared-nothing/). That means, the on-disk format needs to take into account that each shard (Seastar terminology for core) will have data that only belongs to itself, but very occasionally, two shards may share the same data.
-The good news is that there's no need for POSIX compliance. Seastar filesystem only needs to provide a notion of files (includes the ability to retrieve file info), and provide an asynchronous API for its users.
-
-**Difficulty**: Hard
-
-**Required skills**: C++, file system design and implementation, AIO
 
 **Mentor**: Raphael S. Carvalho
