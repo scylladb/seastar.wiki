@@ -102,6 +102,6 @@ The good news is that there's no need for POSIX compliance. Seastar filesystem o
 
 **Difficulty**: Hard
 
-**Required skills**: C++, file system design and implementation
+**Required skills**: C++, file system design and implementation, AIO
 
 **Mentor**: Raphael S. Carvalho
