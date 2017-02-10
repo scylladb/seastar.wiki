@@ -25,6 +25,9 @@ Seastar's HTTP module can be found here: https://github.com/scylladb/seastar/tre
 
 HTTP/2 specification: https://tools.ietf.org/html/rfc7540
 
+
+**Expected results**: HTTP module extended to provide applications with HTTP/2 support.
+
 **Difficulty**: Hard
 
 **Required skills:** C++, HTTP/2 protocol, asynchronous I/O
@@ -43,6 +46,8 @@ The tool iotune, also explained in article part 2, should be extended to work wi
 Relevant sources:
 - iotune: https://github.com/scylladb/seastar/blob/master/apps/iotune/iotune.cc
 - i/o scheduler relevant code: https://github.com/scylladb/seastar/blob/master/core/reactor.hh#L520, https://github.com/scylladb/seastar/blob/master/core/reactor.cc#L698
+
+**Expected results**: Native userspace I/O scheduler being capable of working with multiple disks.
 
 **Difficulty**: Medium
 
