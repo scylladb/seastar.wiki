@@ -114,7 +114,7 @@ So instead of evicting items altogether, we should persist most of item's data a
 
 https://groups.google.com/d/msg/seastar-dev/CR0zMBQMjIA/0CyOxVNwK2gJ can be used as a reference. It contains work from Paweł Dziepak towards this goal but it still doesn't add support to disk storage.
 
-**Expected results**: Native filesystem that Seastar applications can alternatively use on their applications, and that will potentially provide more performance because of its simplicity and friendliess to Seastar than its counterparts.
+**Expected results**: Native filesystem that Seastar applications can alternatively use on their applications, and that will potentially provide more performance because of its simplicity and friendliness to Seastar than its counterparts.
 
 **Difficulty**: Hard
 
