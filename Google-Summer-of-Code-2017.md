@@ -91,9 +91,11 @@ Getting started:
 Please take a look at https://github.com/scylladb/seastar/blob/master/core/file-impl.hh to know how you could possibly implement the new file system by extending file_impl.
 
 The new filesystem would start something like:
+```cpp
     class native_file_impl : public file_impl {
          // FIXME: implement
     };
+```
 
 **Difficulty**: Hard
 
