@@ -26,7 +26,7 @@ Seastar's HTTP module can be found here: https://github.com/scylladb/seastar/tre
 HTTP/2 specification: https://tools.ietf.org/html/rfc7540
 
 
-**Expected results**: HTTP module extended to provide applications with HTTP/2 support.
+**Expected results**: HTTP module extended to provide applications with HTTP/2 support, and consequently better communication performance due to asynchronous nature.
 
 **Difficulty**: Hard
 
