@@ -29,7 +29,7 @@ HTTP/2 specification: https://tools.ietf.org/html/rfc7540
 
 **Required skills:** C++, HTTP/2 protocol, asynchronous I/O
 
-**Mentor**: Raphael S. Carvalho
+**Mentor**: Piotr Jastrzebski
 
 
 ## Extend native userspace I/O scheduler to support multiple disks
