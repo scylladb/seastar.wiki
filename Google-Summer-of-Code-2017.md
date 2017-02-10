@@ -97,6 +97,8 @@ The new filesystem would start something like:
     };
 ```
 
+**Expected results**: Native filesystem that Seastar applications can alternatively use on their applications, and that will potentially provide more performance because of its simplicity and friendliness to Seastar than its counterparts.
+
 **Difficulty**: Hard
 
 **Required skills**: C++, file system design and implementation, AIO, modern storage devices (like SSD and NVMe)
@@ -114,7 +116,7 @@ So instead of evicting items altogether, we should persist most of item's data a
 
 https://groups.google.com/d/msg/seastar-dev/CR0zMBQMjIA/0CyOxVNwK2gJ can be used as a reference. It contains work from Paweł Dziepak towards this goal but it still doesn't add support to disk storage.
 
-**Expected results**: Native filesystem that Seastar applications can alternatively use on their applications, and that will potentially provide more performance because of its simplicity and friendliness to Seastar than its counterparts.
+**Expected results**: Seastar memcached will optionally be able to persist least-frequently-used data using a log-structured on-disk format.
 
 **Difficulty**: Hard
 
