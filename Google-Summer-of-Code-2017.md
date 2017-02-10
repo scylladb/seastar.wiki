@@ -91,3 +91,13 @@ https://groups.google.com/d/msg/seastar-dev/CR0zMBQMjIA/0CyOxVNwK2gJ can be used
 **Required skills**: C++, data structures, asynchronous I/O, event-driven programming
 
 **Mentor**: Raphael S. Carvalho
+
+
+## Implement a basic, userspace, asynchronous filesystem for Seastar 
+
+Not all Linux filesystems seriously support asynchronous I/O. Under certain scenarios, they can cause the thread to block waiting for I/O, and that's not acceptable for an application that uses a thread-per-core design. XFS has proven to provide the best support for AIO so far.
+
+So Seastar needs a filesystem that is fully asynchronous, and that's also aware of its [shared-nothing design](http://www.seastar-project.org/shared-nothing/). That means, the on-disk format needs to take into account that each shard (Seastar terminology for core) will have data that only belongs to itself, but very occasionally, two shards may share the same data.
+The good news is that there's no need for POSIX compliance. Seastar filesystem only needs to provide a notion of files (includes the ability to retrieve file info), and provide an asynchronous API for its users.
+
+TODO: continue here
