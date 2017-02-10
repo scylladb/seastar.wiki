@@ -93,7 +93,7 @@ https://groups.google.com/d/msg/seastar-dev/CR0zMBQMjIA/0CyOxVNwK2gJ can be used
 **Mentor**: Raphael S. Carvalho
 
 
-## Implement a basic, userspace, asynchronous filesystem for Seastar 
+## Implement a basic, userspace, non-posix, asynchronous filesystem for Seastar 
 
 Not all Linux filesystems seriously support asynchronous I/O. Under certain scenarios, they can cause the thread to block waiting for I/O, and that's not acceptable for an application that uses a thread-per-core design. XFS has proven to provide the best support for AIO so far.
 
