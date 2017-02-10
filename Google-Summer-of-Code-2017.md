@@ -29,7 +29,7 @@ HTTP/2 specification: https://tools.ietf.org/html/rfc7540
 
 **Required skills:** C++, HTTP/2 protocol, asynchronous I/O
 
-**Mentor**: Piotr Jastrzebski
+**Mentor**: Piotr Jastrzebski, Amnon Heiman
 
 
 ## Extend native userspace I/O scheduler to support multiple disks
@@ -113,6 +113,8 @@ Currently, a LRU list is used to keep track of recency of items (https://github.
 So instead of evicting items altogether, we should persist most of item's data and metadata to disk and only keeps in memory metadata to locate an item in disk and bring it back into memory. It's important that the on-disk format is fragmentation-proof, so a log-structured format (https://en.wikipedia.org/wiki/Log-structured_file_system) seems to be the most interesting approach. It's basically about sequentially writing data into a fixed-length log, and persisting that same log to disk when it fills up. Eventually, on-disk logs can be compacted together so as to reduce fragmentation.
 
 https://groups.google.com/d/msg/seastar-dev/CR0zMBQMjIA/0CyOxVNwK2gJ can be used as a reference. It contains work from Paweł Dziepak towards this goal but it still doesn't add support to disk storage.
+
+**Expected results**: Native filesystem that Seastar applications can alternatively use on their applications, and that will potentially provide more performance because of its simplicity and friendliess to Seastar than its counterparts.
 
 **Difficulty**: Hard
 
