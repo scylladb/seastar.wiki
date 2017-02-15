@@ -125,6 +125,6 @@ https://groups.google.com/d/msg/seastar-dev/CR0zMBQMjIA/0CyOxVNwK2gJ can be used
 
 **Difficulty**: Hard
 
-**Required skills**: C++, data structures, asynchronous I/O, event-driven programming
+**Required skills**: C++, asynchronous I/O, event-driven programming
 
 **Mentor**: Raphael S. Carvalho
