@@ -43,6 +43,11 @@ When in doubt, use gauge.
 
 **Note: derived are signed 64 bit integer, its probably big enough to anything that is countable.**
 
+## Metric uniqueness
+A metric name should be unique per group. You can use labels to differentiate metrics, but only for metrics of the same type.
+
+For example, each metric contains a shard id label, so a per-shared metric is unique.
+
 ## Checking your metrics
 Run a [Prometheus](http://prometheus.io) server and search for your metrics. Metrics names are prefixed with `seastar_` and the group name.
 
