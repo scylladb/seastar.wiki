@@ -1,1 +1,0 @@
-Join our mailing list by going to https://groups.google.com/forum/?hl=en#!forum/seastar-dev, and then registering to it. You can send e-mail directly to mailing list using seastar-dev@googlegroups.com
