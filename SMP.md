@@ -58,7 +58,7 @@ a share of all connections, and all packets belonging to those connections are p
 ### Partitioning data
 
 Seastar cannot partition data automatically.  The user must choose a partitioning method and
-and divert processing to the correct core.  Some partitioning strategies include:
+divert processing to the correct core.  Some partitioning strategies include:
 
  * **Hashed key**: a key-value store, for example, may use the low-order bits of the key to select
    a core.  This is suitable when you have a large number of objects that are usually accessed using a
