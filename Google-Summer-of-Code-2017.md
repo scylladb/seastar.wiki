@@ -2,7 +2,7 @@ This page contains project ideas for Google Summer of Code 2017!
 
 # Introduction
 
-Seastar is an open-source C++ framework for writing high-performance server applications. This framework allows you to write non-blocking, asynchronous code in a relatively straightforward manner (once understood). The high-performance is achieved by bringing together a set of architectural innovations, which includes [shared-nothing design](http://www.seastar-project.org/shared-nothing/), [high-performance networking](http://www.seastar-project.org/networking/), [futures and promises](http://www.seastar-project.org/futures-promises/), and [message passing](http://www.seastar-project.org/message-passing/).
+Seastar is an open-source C++ framework for writing high-performance server applications. This framework allows you to write non-blocking, asynchronous code in a relatively straightforward manner (once understood). The high-performance is achieved by bringing together a set of architectural innovations, which includes [shared-nothing design](http://www.seastar-project.org/shared-nothing/), [high-performance networking](http://www.seastar-project.org/networking/), [futures and promises](http://www.seastar-project.org/futures-promises/), [smf](https://github.com/senior7515/smf/), [message passing](http://www.seastar-project.org/message-passing/)...
 
 Examples of seastar applications include [ScyllaDB](https://scylladb.com), a high-performance NoSQL database compatible with Apache Cassandra, and [Pedis](https://github.com/fastio/pedis), a faster drop-in replacement for Redis.
 
