@@ -1,4 +1,4 @@
-This page contains project ideas for Google Summer of Code 2017!
+This page contains project ideas for Google Summer of Code 2018!
 
 # Introduction
 
