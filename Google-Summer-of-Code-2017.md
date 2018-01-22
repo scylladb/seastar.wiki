@@ -17,24 +17,6 @@ If you're interested in knowing more about Seastar, gather details about other p
 
 # Ideas
 
-## Add support to HTTP/2 protocol
-
-HTTP/2 protocol will go very nicely with Seastar because it supports multiple asynchronous requests over a single TCP connection, unlike HTTP/1.1 which requires the server to send its responses in the same order that requests were received (a problem also known as HOL blocking). So HTTP/2 support will allow Seastar applications relying on HTTP protocol for its services to deliver a much better performance.
-
-Seastar's HTTP module can be found here: https://github.com/scylladb/seastar/tree/master/http, and the HTTP server can be found here: https://github.com/scylladb/seastar/tree/master/apps/httpd.
-
-HTTP/2 specification: https://tools.ietf.org/html/rfc7540
-
-
-**Expected results**: HTTP module extended to provide applications with HTTP/2 support, and consequently better communication performance due to asynchronous nature.
-
-**Difficulty**: Medium
-
-**Required skills:** C++, HTTP/2 protocol
-
-**Mentor**: Piotr Jastrzebski, Amnon Heiman
-
-
 ## Extend native userspace I/O scheduler to support multiple disks
 
 Seastar provides its own I/O scheduler to prevent one component of the system from starving another. Glauber Costa, the creator of this feature, wrote two articles about it, which can be found [here (part 1)](http://www.scylladb.com/2016/04/14/io-scheduler-1/) and [here (part 2)](http://www.scylladb.com/2016/04/29/io-scheduler-2/).
@@ -54,6 +36,24 @@ Relevant sources:
 **Required skills:** C++
 
 **Mentor**: Glauber Costa
+
+
+## Add support to HTTP/2 protocol
+
+HTTP/2 protocol will go very nicely with Seastar because it supports multiple asynchronous requests over a single TCP connection, unlike HTTP/1.1 which requires the server to send its responses in the same order that requests were received (a problem also known as HOL blocking). So HTTP/2 support will allow Seastar applications relying on HTTP protocol for its services to deliver a much better performance.
+
+Seastar's HTTP module can be found here: https://github.com/scylladb/seastar/tree/master/http, and the HTTP server can be found here: https://github.com/scylladb/seastar/tree/master/apps/httpd.
+
+HTTP/2 specification: https://tools.ietf.org/html/rfc7540
+
+
+**Expected results**: HTTP module extended to provide applications with HTTP/2 support, and consequently better communication performance due to asynchronous nature.
+
+**Difficulty**: Medium
+
+**Required skills:** C++, HTTP/2 protocol
+
+**Mentor**: Piotr Jastrzebski, Amnon Heiman
 
 
 ## Improve native TCP/IP stack's congestion control
