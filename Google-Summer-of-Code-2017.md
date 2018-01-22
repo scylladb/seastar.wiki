@@ -28,9 +28,9 @@ HTTP/2 specification: https://tools.ietf.org/html/rfc7540
 
 **Expected results**: HTTP module extended to provide applications with HTTP/2 support, and consequently better communication performance due to asynchronous nature.
 
-**Difficulty**: Hard
+**Difficulty**: Medium
 
-**Required skills:** C++, HTTP/2 protocol, asynchronous I/O
+**Required skills:** C++, HTTP/2 protocol
 
 **Mentor**: Piotr Jastrzebski, Amnon Heiman
 
@@ -123,8 +123,8 @@ https://groups.google.com/d/msg/seastar-dev/CR0zMBQMjIA/0CyOxVNwK2gJ can be used
 
 **Expected results**: Seastar memcached will optionally be able to persist least-frequently-used data using a log-structured on-disk format.
 
-**Difficulty**: Hard
+**Difficulty**: Medium
 
-**Required skills**: C++, asynchronous I/O, event-driven programming
+**Required skills**: C++, asynchronous I/O
 
 **Mentor**: Raphael S. Carvalho
