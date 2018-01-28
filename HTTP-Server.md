@@ -58,6 +58,10 @@ The example uses two of a few predefined handlers `file_handler` and `directory_
     });
 ```
 
+### handlers
+All handlers inherit from `handler_base` and need to implement the `handle` method.
+There are predefined handlers one for file support that downloads specific file or directory.
+and the function handlers that makes it easy to register a lambda function as a handler.
 
 
 
