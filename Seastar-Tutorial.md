@@ -22,6 +22,8 @@ The simplest Seastar program is this:
 #include "core/reactor.hh"
 #include <iostream>
 
+using namespace seastar;
+
 int main(int argc, char** argv) {
     app_template app;
     app.run(argc, argv, [] {
