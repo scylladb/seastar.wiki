@@ -129,7 +129,7 @@ If your host OS does not provide a sufficiently recent version of gcc (4.9 or la
 To build a Docker image:
 
 ```
-docker build -t seastar-dev docker/dev
+docker build -t seastar-dev . -f docker/dev/Dockerfile
 ```
 
 Create a shell function for building inside the container (```bash``` syntax given):
