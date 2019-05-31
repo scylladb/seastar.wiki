@@ -25,7 +25,7 @@ number of issues, limiting it to the simplest applications:
    of threads is a hard problem.
 
 As a result, most threaded applications now use *thread pools*.  Here, a large number of connections
-are multiplexed on top of a smaller number of threads (which are themselves multiplexed oTn top of
+are multiplexed on top of a smaller number of threads (which are themselves multiplexed on top of
 a number of processors).  A read thread will wait for a connection to become active, assign it to an
 idle thread from the thread pool, which will then read a request, process it, and respond.
 
