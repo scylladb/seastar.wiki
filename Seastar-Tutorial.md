@@ -1,4 +1,4 @@
-****NOTE: This document is outdated, last edited in 2015.**** A newer version of this document is included with the Seastar source distribution `doc/tutorial.md`, and you can see a live browsable version [https://github.com/scylladb/seastar/blob/master/doc/tutorial.md](here). You can also generate prettier HTML or PDF versions from the source distribution, using `ninja -C build/release/ doc/split` or `ninja -C build/release/ doc/tutorial.pdf` respectively.
+****NOTE: This document is outdated, last edited in 2015.**** A newer version of this document is included with the Seastar source distribution `doc/tutorial.md`, and you can see a live browsable version [here](https://github.com/scylladb/seastar/blob/master/doc/tutorial.md). You can also generate prettier HTML or PDF versions from the source distribution, using `ninja -C build/release/ doc/split` or `ninja -C build/release/ doc/tutorial.pdf` respectively.
 
 An [earlier tutorial](https://github.com/cloudius-systems/seastar/wiki/Tutorial) is also available.
 
