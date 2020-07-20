@@ -23,4 +23,4 @@
 sudo /PATH/TO/SEASTAR/build/release/apps/memcached/memcached --network-stack native --dpdk_pmd --dhcp 0 --host-ipv4-addr 192.168.0.1 --netmask-ipv4-addr 255.255.255.0 --smp 4 --port 11212
 ```
 
-Latest Memcached [Memcached-Benchmark](Memcached Benchmark)
+Latest Memcached [Memcached Benchmark](https://github.com/scylladb/seastar/wiki/Memcached-Benchmark)
