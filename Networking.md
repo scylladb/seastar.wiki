@@ -27,4 +27,4 @@ To transfer packets, seastar provides a driver subsystem with several different 
  * ```Xen```: used when running in a Xen guest without SRIOV device assignment.
  * ```vhost```: this is mostly a debugging driver used by networking stack developers. 
 
-The networking stack code is in the [net](https://github.com/cloudius-systems/seastar/tree/master/net) directory.
+The networking stack code is in the [net](https://github.com/cloudius-systems/seastar/tree/master/src/net) directory.
